@@ -38,7 +38,7 @@ export const AnimeCards: React.FC<AnimeCardsProps> = ({
 
   return (
     <>
-      {anime.map((entry) =>
+      {anime.sort((a, b) => b.score! - a.score!).map((entry) =>
         full ? (
           <button
             type="button"
