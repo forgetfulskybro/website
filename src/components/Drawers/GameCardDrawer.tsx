@@ -70,6 +70,18 @@ export default function TemporaryDrawer({
             </Box>
             <DrawerWebsiteLink website={selectedGame?.website} />
           </Box>
+          {selectedGame && selectedGame.tags.length > 0 && (
+            <Box className="tooltip-section">
+              <Typography className="tooltip-title">Genres</Typography>
+              <Box className="gameGenreTags">
+                {selectedGame.tags.map((tag) => (
+                  <span key={tag} className="gameTag">
+                    {tag}
+                  </span>
+                ))}
+              </Box>
+            </Box>
+          )}
           <Box className="tooltip-section">
             <Typography className="tooltip-title">Review</Typography>
             <Typography className="tooltip-text">

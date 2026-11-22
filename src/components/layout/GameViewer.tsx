@@ -94,13 +94,12 @@ export const GameViewer: React.FC<GameViewerProps> = ({
                 {game.title}
               </Typography>
               {game.myRating && (
-                <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                <div className="ratingRow">
                   <Image
                     src="/star.svg"
                     width={14}
                     height={14}
                     alt="Rating"
-                    style={{ marginRight: '4px' }}
                   />
                   <span style={{ 
                     color: themeColors.light,
@@ -132,6 +131,31 @@ export const GameViewer: React.FC<GameViewerProps> = ({
                 paddingRight: '8px',
               }}
             >
+              {game.tags.length > 0 && (
+                <Box mb={3}>
+                  <Typography
+                    variant="subtitle2"
+                    sx={{
+                      color: themeColors.lighter,
+                      opacity: 0.8,
+                      textTransform: 'uppercase',
+                      fontSize: '0.7rem',
+                      letterSpacing: '1px',
+                      marginBottom: '8px',
+                    }}
+                  >
+                    Genres
+                  </Typography>
+                  <Box className="gameGenreTags">
+                    {game.tags.map((tag) => (
+                      <span key={tag} className="gameTag">
+                        {tag}
+                      </span>
+                    ))}
+                  </Box>
+                </Box>
+              )}
+
               <Box mb={3}>
                 <Typography 
                   variant="subtitle2"

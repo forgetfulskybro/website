@@ -9,15 +9,27 @@ export interface AnimeEntry {
   seasonYear: number | null;
   format: string | null;
   averageScore: number | null;
+  duration: number | null;
+  mediaStatus: string | null;
   siteUrl: string;
   score: number | null;
   progress: number;
+  status: string | null;
+  repeat: number;
+  startedAt: string | null;
+  completedAt: string | null;
   updatedAt: number;
 }
 
 interface AniListTitle {
   romaji?: string | null;
   english?: string | null;
+}
+
+interface AniListFuzzyDate {
+  year?: number | null;
+  month?: number | null;
+  day?: number | null;
 }
 
 interface AniListMedia {
@@ -31,15 +43,21 @@ interface AniListMedia {
   description?: string | null;
   genres?: string[] | null;
   episodes?: number | null;
+  duration?: number | null;
   seasonYear?: number | null;
   format?: string | null;
+  status?: string | null;
   averageScore?: number | null;
   siteUrl?: string | null;
 }
 
 interface AniListListEntry {
+  status?: string | null;
   score?: number | null;
   progress?: number | null;
+  repeat?: number | null;
+  startedAt?: AniListFuzzyDate | null;
+  completedAt?: AniListFuzzyDate | null;
   updatedAt?: number | null;
   media?: AniListMedia | null;
 }
@@ -74,6 +92,17 @@ const ANIME_LIST_QUERY = `
           status
           score(format: POINT_10_DECIMAL)
           progress
+          repeat
+          startedAt {
+            year
+            month
+            day
+          }
+          completedAt {
+            year
+            month
+            day
+          }
           updatedAt
           media {
             id
@@ -89,6 +118,7 @@ const ANIME_LIST_QUERY = `
             description(asHtml: false)
             genres
             episodes
+            duration
             seasonYear
             format
             status
@@ -100,6 +130,121 @@ const ANIME_LIST_QUERY = `
     }
   }
 `;
+
+const MONTH_NAMES = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+];
+
+const ANIME_STATUS_LABELS: Record<string, string> = {
+  CURRENT: "Watching",
+  REPEATING: "Rewatching",
+  COMPLETED: "Completed",
+  PLANNING: "Planned",
+  PAUSED: "On hold",
+  DROPPED: "Dropped",
+};
+
+const ANIME_MEDIA_STATUS_LABELS: Record<string, string> = {
+  FINISHED: "Finished",
+  RELEASING: "Airing",
+  NOT_YET_RELEASED: "Not yet aired",
+  CANCELLED: "Cancelled",
+  HIATUS: "On hiatus",
+};
+
+function humanizeStatus(status: string): string {
+  return status
+    .toLowerCase()
+    .split("_")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
+}
+
+function formatAniListDate(
+  date: AniListFuzzyDate | null | undefined
+): string | null {
+  if (!date?.year) return null;
+
+  if (!date.month || date.month < 1 || date.month > 12) {
+    return `${date.year}`;
+  }
+
+  const month = MONTH_NAMES[date.month - 1];
+  return date.day ? `${month} ${date.day}, ${date.year}` : `${month} ${date.year}`;
+}
+
+export function getAnimeStatusLabel(
+  status: string | null | undefined
+): string {
+  if (!status) return "Unknown";
+  return ANIME_STATUS_LABELS[status] ?? humanizeStatus(status);
+}
+
+export function getAnimeMediaStatusLabel(
+  status: string | null | undefined
+): string {
+  if (!status) return "Unknown";
+  return ANIME_MEDIA_STATUS_LABELS[status] ?? humanizeStatus(status);
+}
+
+export function isAnimeMovie(
+  entry: Pick<AnimeEntry, "format">
+): boolean {
+  return entry.format?.toUpperCase() === "MOVIE";
+}
+
+export function getAnimeProgressPercent(
+  entry: Pick<AnimeEntry, "episodes" | "progress" | "status">
+): number {
+  const progress = Math.max(0, entry.progress || 0);
+  if (!entry.episodes || entry.episodes <= 0) {
+    return entry.status === "COMPLETED" ? 100 : 0;
+  }
+
+  return Math.min(
+    100,
+    Math.max(0, Math.round((progress / entry.episodes) * 100))
+  );
+}
+
+export function getAnimeProgressLabel(
+  entry: Pick<AnimeEntry, "episodes" | "progress" | "status">
+): string {
+  const progress = Math.max(0, entry.progress || 0);
+
+  if (entry.episodes && entry.episodes > 0) {
+    return `${Math.min(progress, entry.episodes)} / ${entry.episodes} episodes`;
+  }
+
+  if (progress > 0) {
+    return `${progress} episode${progress === 1 ? "" : "s"} watched`;
+  }
+
+  if (entry.status === "COMPLETED") return "Completed";
+  return "Not started";
+}
+
+export function getAnimeEpisodesRemaining(
+  entry: Pick<AnimeEntry, "episodes" | "progress">
+): string | null {
+  if (!entry.episodes || entry.episodes <= 0) return null;
+
+  const remaining = Math.max(0, entry.episodes - (entry.progress || 0));
+  if (remaining === 0) return null;
+
+  return `${remaining} episode${remaining === 1 ? "" : "s"} left`;
+}
 
 export function cleanDescription(text: string | null | undefined): string {
   if (!text) return "";
@@ -140,9 +285,15 @@ function toAnimeEntry(entry: AniListListEntry): AnimeEntry | null {
     seasonYear: media.seasonYear ?? null,
     format: media.format ?? null,
     averageScore: media.averageScore ?? null,
+    duration: media.duration ?? null,
+    mediaStatus: media.status ?? null,
     siteUrl: media.siteUrl ?? `https://anilist.co/anime/${media.id}`,
     score,
     progress: entry.progress ?? 0,
+    status: entry.status ?? null,
+    repeat: entry.repeat ?? 0,
+    startedAt: formatAniListDate(entry.startedAt),
+    completedAt: formatAniListDate(entry.completedAt),
     updatedAt: entry.updatedAt ?? 0,
   };
 }

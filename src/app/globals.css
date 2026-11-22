@@ -443,9 +443,25 @@ a {
 }
 
 .gameRate {
-  float: left;
+  float: none;
   font-size: 13px;
-  margin: 0px 0px 0px 5px;
+  margin: 0;
+}
+
+.ratingRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  line-height: 1;
+}
+
+.ratingRow img {
+  display: block;
+  flex-shrink: 0;
+}
+
+.ratingUnrated {
+  color: rgba(255, 255, 255, 0.7);
 }
 
 .gameTag {
@@ -508,7 +524,7 @@ a {
 
 .animeRate {
   float: none;
-  margin: 0 4px 2px 0;
+  margin: 0;
 }
 
 .animeTags {
@@ -2618,5 +2634,502 @@ input[type="range"][aria-label="GIF speed"]::-moz-range-track {
   }
   .artworkNavArrow.right {
     right: 12px !important;
+  }
+}
+
+/* Anime collection status, progress, and modal details */
+.animeSummary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+}
+
+.animeSummaryStat {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 120px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  background-color: rgba(34, 34, 38, 0.3);
+}
+
+.animeSummaryValue {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: left;
+}
+
+.animeSummaryLabel {
+  font-size: 9px;
+  letter-spacing: 0.7px;
+  text-align: left;
+  text-transform: uppercase;
+  opacity: 0.55;
+  white-space: nowrap;
+}
+
+.animeWatchRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.animeStatusBadge {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  padding: 2px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.07);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.25px;
+  line-height: 1.4;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.animeStatusBadge[data-status="COMPLETED"] {
+  border-color: rgba(99, 211, 153, 0.25);
+  background-color: rgba(99, 211, 153, 0.14);
+  color: #8ee6b8;
+}
+
+.animeStatusBadge[data-status="CURRENT"] {
+  border-color: rgba(94, 169, 255, 0.25);
+  background-color: rgba(94, 169, 255, 0.14);
+  color: #9bcbff;
+}
+
+.animeStatusBadge[data-status="REPEATING"] {
+  border-color: rgba(95, 215, 200, 0.25);
+  background-color: rgba(95, 215, 200, 0.14);
+  color: #9be9de;
+}
+
+.animeStatusBadge[data-status="PAUSED"] {
+  border-color: rgba(240, 190, 92, 0.25);
+  background-color: rgba(240, 190, 92, 0.14);
+  color: #f4d08d;
+}
+
+.animeStatusBadge[data-status="DROPPED"] {
+  border-color: rgba(240, 115, 115, 0.25);
+  background-color: rgba(240, 115, 115, 0.14);
+  color: #f2a0a0;
+}
+
+.animeStatusBadge[data-status="PLANNING"] {
+  border-color: rgba(183, 174, 255, 0.25);
+  background-color: rgba(183, 174, 255, 0.14);
+  color: #c8c2ff;
+}
+
+.animeProgressText {
+  min-width: 0;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.animeProgressTrack {
+  width: 100%;
+  height: 3px;
+  margin-top: 5px;
+  overflow: hidden;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.animeProgressFill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #3b8fe0, #56c7d9);
+  transition: width 0.3s ease-in-out;
+}
+
+.animeRemaining {
+  margin-top: 3px;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 9.5px;
+}
+
+.animeFullInfo .animeWatchRow {
+  margin-top: 4px;
+}
+
+.animeFullInfo .animeTags {
+  margin-top: 6px;
+}
+
+.animeBody .animeWatchRow {
+  margin-top: 2px;
+}
+
+.animeBody .animeTags {
+  margin-top: 5px;
+}
+
+.animeViewerHeading {
+  flex: 1;
+  min-width: 0;
+}
+
+.animeViewerSubhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.animeViewerProgressSummary {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.72rem;
+}
+
+.animeViewerTop {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.animeViewerCover {
+  float: none;
+  flex-shrink: 0;
+  width: 170px;
+  margin: 0;
+}
+
+.animeViewerInfo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.animeViewerInfo .animeViewerMeta {
+  margin: 0;
+}
+
+.animeViewerProgress {
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.035);
+}
+
+.animeViewerProgressHead,
+.animeViewerProgressFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.animeViewerProgressHead {
+  margin-bottom: 6px;
+  font-size: 0.66rem;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+.animeViewerProgressHead strong {
+  color: #fff;
+  font-size: 0.74rem;
+  opacity: 1;
+}
+
+.animeViewerProgressTrack {
+  margin-top: 0;
+}
+
+.animeViewerProgressFoot {
+  margin-top: 6px;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.72rem;
+}
+
+.animeViewerStats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 8px;
+}
+
+.animeViewerStat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 6px 8px;
+  border-radius: 7px;
+  background-color: rgba(255, 255, 255, 0.025);
+}
+
+.animeViewerStatLabel {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.58rem;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.animeViewerStatValue {
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.78rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.animeViewerSynopsis {
+  margin-top: 4px;
+}
+
+/* Music card loading equalizer */
+.homeStatusCard {
+  --home-cover-size: 72px;
+}
+
+.homeStatusEqualizer {
+  --uib-speed: 1.75s;
+  --uib-bg-opacity: 0.1;
+  overflow: visible;
+  transform-origin: center;
+}
+
+.homeStatusTopLoading .homeStatusEqualizer {
+  margin-left: calc(50% - (var(--home-cover-size) + 12px) / 2 - 22px);
+}
+
+/* Game card layout with right-aligned progress */
+.gameCardLayout {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px;
+  text-align: left;
+}
+
+.gameCardLayout .gameIcon {
+  float: none;
+  flex-shrink: 0;
+}
+
+.gameCardBody {
+  display: flex;
+  flex: 1;
+  align-self: stretch;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.gameCardHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.gameCardTitleWrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.gameCardTitleWrap > * {
+  max-width: 100%;
+}
+
+.gameTitle.gameCardTitle {
+  display: block;
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  float: none;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gameCardProgress {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  margin-top: auto;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+.gameCardProgressValue {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gameCardProgressLabel {
+  flex-shrink: 0;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 8px;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+.gameCardRating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  float: none;
+  text-align: left;
+}
+
+.gameGenreTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.gameGenreTags .gameTag {
+  float: none;
+  margin: 0;
+  padding: 3px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+@media (max-width: 869px) {
+  .homeStatusCard {
+    --home-cover-size: 64px;
+  }
+}
+
+@media (max-width: 520px) {
+  .animeViewerCover {
+    width: 110px;
+    margin: 0;
+  }
+
+  .animeViewerTop {
+    gap: 12px;
+  }
+
+  .animeViewerStats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .animeSummaryStat {
+    min-width: calc(50% - 4px);
+  }
+}
+
+/* Uniform anime card dimensions */
+.animeFullCard {
+  display: flex;
+  flex: 0 0 215px;
+  flex-direction: column;
+  width: 215px;
+  max-width: 100%;
+  height: 430px;
+  overflow: hidden;
+}
+
+.animeFullCover {
+  flex: 0 0 276px;
+  width: 100%;
+  height: 276px;
+  object-fit: cover;
+}
+
+.animeFullInfo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.animeFullTitle {
+  display: -webkit-box;
+  min-height: calc(1.3em * 2);
+  max-height: calc(1.3em * 2);
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.animeFullMeta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.animeFullInfo .animeWatchRow {
+  min-height: 19px;
+}
+
+.animeFullInfo .animeRate {
+  margin-top: auto;
+}
+
+.animeRemaining {
+  min-height: 14px;
+}
+
+.animeCard {
+  height: 106px;
+  min-height: 106px;
+  overflow: hidden;
+}
+
+.animeBody {
+  display: flex;
+  flex-direction: column;
+  height: 92px;
+  overflow: hidden;
+}
+
+.animeBody .animeRate {
+  margin-top: auto;
+}
+
+@media (max-width: 520px) {
+  .animeFullCard {
+    flex: 0 0 46%;
+    width: 46%;
+    height: 410px;
+  }
+
+  .animeFullCover {
+    flex-basis: 254px;
+    height: 254px;
   }
 }

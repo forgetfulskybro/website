@@ -54,6 +54,7 @@ export const LastFM: React.FC<LastFMProps> = ({ lastFMSongData }) => {
   };
 
   const MotionImage = m(Image);
+  const loading = !absoluteDate && !playing;
 
   return (
     <div className="homeStatusCard homeMusicCard">
@@ -89,7 +90,9 @@ export const LastFM: React.FC<LastFMProps> = ({ lastFMSongData }) => {
       )}
 
       <div className="homeStatusBody">
-        <div className="homeStatusTop">
+        <div
+          className={`homeStatusTop${loading ? " homeStatusTopLoading" : ""}`}
+        >
           <AnimatePresence>
             {playing && (
               <MotionImage

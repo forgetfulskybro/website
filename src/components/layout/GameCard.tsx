@@ -52,7 +52,7 @@ export const GameCard: React.FC<GamesProp> = ({ games }) => {
         <button
           type="button"
           key={game.target}
-          className="gameCard flex boxes interactiveCardButton"
+          className="gameCard gameCardLayout interactiveCardButton"
           onClick={() => handleClick(game)}
           onKeyDown={(e) => {
             if (e.key === "Enter" || e.key === " ") {
@@ -61,57 +61,60 @@ export const GameCard: React.FC<GamesProp> = ({ games }) => {
             }
           }}
         >
-            {game.image && (
-              <Image
-                className="gameIcon"
-                src={game.image}
-                height={150}
-                width={150}
-                draggable={false}
-                alt="Game Icon"
-                priority={true}
-              />
-            )}
-            <div className="flex" style={{ flexDirection: "row" }}>
-              <ToolTip content={game.title} placement="top">
-                <div className="gameTitle">{truncate(game.title)}</div>
-              </ToolTip>
-            </div>
-            <div className="flex" style={{ flexDirection: "row" }}>
-              <div className="gameRate">
-                {game.myRating ? (
-                  <>
-                    <Image
-                      src="/star.svg"
-                      width={11}
-                      height={11}
-                      draggable={false}
-                      alt="Rating star"
-                      priority={false}
-                    />
-                    {game.myRating}
-                    /10
-                  </>
-                ) : (
-                  <p className="Blue">
-                    Unrated
-                  </p>
-                )}
-              </div>
-            </div>
-            <div className="flex" style={{ flexDirection: "row" }}>
-              <div>
-                {game.tags.map((t) => (
-                  <div
-                    key={t}
-                    style={{ backgroundColor: `${themeColors.darker}` }}
-                    className="gameTag"
-                  >
-                    {t}
+          {game.image && (
+            <Image
+              className="gameIcon"
+              src={game.image}
+              height={150}
+              width={150}
+              draggable={false}
+              alt="Game Icon"
+              priority={true}
+            />
+          )}
+
+          <div className="gameCardBody">
+            <div className="gameCardHeader">
+              <div className="gameCardTitleWrap">
+                <ToolTip content={game.title} placement="top">
+                  <div className="gameTitle gameCardTitle">
+                    {truncate(game.title)}
                   </div>
-                ))}
+                </ToolTip>
               </div>
             </div>
+
+            <div className="gameRate gameCardRating ratingRow">
+              {game.myRating ? (
+                <>
+                  <Image
+                    src="/star.svg"
+                    width={11}
+                    height={11}
+                    draggable={false}
+                    alt="Rating star"
+                    priority={false}
+                  />
+                  {game.myRating}
+                  /10
+                </>
+              ) : (
+                <span className="ratingUnrated">Unrated</span>
+              )}
+            </div>
+
+            <div
+              className="gameCardProgress"
+              title={
+                game.progress
+                  ? `Progress: ${game.progress}`
+                  : "Progress not set"
+              }
+            >
+              <span className="gameCardProgressLabel">Progress</span>
+              <span className="gameCardProgressValue">{game.progress}</span>
+            </div>
+          </div>
         </button>
       ))}
 
