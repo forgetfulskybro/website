@@ -53,7 +53,6 @@ export const LastFM: React.FC<LastFMProps> = ({ lastFMSongData }) => {
     duration: 0.6,
   };
 
-  const MotionImage = m(Image);
   const loading = !absoluteDate && !playing;
 
   return (
@@ -93,24 +92,17 @@ export const LastFM: React.FC<LastFMProps> = ({ lastFMSongData }) => {
         <div
           className={`homeStatusTop${loading ? " homeStatusTopLoading" : ""}`}
         >
-          <AnimatePresence>
-            {playing && (
-              <MotionImage
-                src="/music.svg"
-                className="homeStatusIcon"
-                height={16}
-                width={16}
-                draggable={false}
-                alt="Music"
-                priority={true}
-                initial="hidden"
-                animate="visible"
-                exit="hidden"
-                variants={variants}
-                transition={fade}
-              />
-            )}
-          </AnimatePresence>
+          {title && (
+            <Image
+              src="/music.svg"
+              className="homeStatusIcon"
+              height={16}
+              width={16}
+              draggable={false}
+              alt="Music"
+              priority={true}
+            />
+          )}
           <AnimatePresence mode="wait">
             {absoluteDate ? (
               <m.time

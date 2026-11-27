@@ -1,5 +1,4 @@
-import GameCardDrawer from "../Drawers/GameCardDrawer";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { defaultColors } from "../Lyrics/theme";
 import { GameViewer } from "./GameViewer";
 import { GameType } from "../GamesArray";
@@ -11,8 +10,6 @@ interface GamesProp {
 }
 
 export const GameCard: React.FC<GamesProp> = ({ games }) => {
-  const [isMobile, setIsMobile] = useState(false);
-  const [drawerOpen, setDrawerOpen] = useState(false);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [selectedGame, setSelectedGame] = useState<GameType | null>(null);
   const themeColors = defaultColors;
@@ -23,23 +20,12 @@ export const GameCard: React.FC<GamesProp> = ({ games }) => {
 
   const handleClick = (game: GameType) => {
     setSelectedGame(game);
-    if (isMobile) {
-      setDrawerOpen(true);
-    } else {
-      setDialogOpen(true);
-    }
+    setDialogOpen(true);
   };
 
   const handleCloseDialog = () => {
     setDialogOpen(false);
   };
-
-  useEffect(() => {
-    const handleResize = () => setIsMobile(window.innerWidth <= 869);
-    window.addEventListener("resize", handleResize);
-    handleResize();
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
 
   const truncate = (text: string | undefined) => {
     if (!text) return "";
@@ -119,22 +105,12 @@ export const GameCard: React.FC<GamesProp> = ({ games }) => {
       ))}
 
       {selectedGame && (
-        <>
-          {isMobile ? (
-            <GameCardDrawer
-              open={drawerOpen}
-              onClose={() => setDrawerOpen(false)}
-              selectedGame={selectedGame}
-            />
-          ) : (
-            <GameViewer
-              open={dialogOpen}
-              onClose={handleCloseDialog}
-              game={selectedGame}
-              themeColors={themeColors}
-            />
-          )}
-        </>
+        <GameViewer
+          open={dialogOpen}
+          onClose={handleCloseDialog}
+          game={selectedGame}
+          themeColors={themeColors}
+        />
       )}
     </>
   );

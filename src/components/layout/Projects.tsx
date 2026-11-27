@@ -2,7 +2,7 @@ import projects, {
   ProjectData,
   FlagType,
 } from "@/components/ProjectsArray";
-import ProjectDrawer from "@/components/Drawers/ProjectDrawer";
+import ProjectViewer from "@/components/layout/ProjectViewer";
 import React, { useEffect, useState } from "react";
 import ToolTip from "@/components/ToolTipCover";
 import Image from "next/image";
@@ -55,14 +55,14 @@ function ProjectFlagLabel({ flag }: { flag: ProjectFlag }) {
 const ProjectCards: React.FC = () => {
   const projectList = projects();
   const [isMobile, setIsMobile] = useState(false);
-  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [viewerOpen, setViewerOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<ProjectData | null>(
     null
   );
 
   const handleProjectClick = (project: ProjectData) => {
     setSelectedProject(project);
-    setDrawerOpen(true);
+    setViewerOpen(true);
   };
 
   useEffect(() => {
@@ -156,13 +156,11 @@ const ProjectCards: React.FC = () => {
       {projectList.map((project) =>
         isMobile ? renderProject(project) : renderProjectWithTooltip(project)
       )}
-      {isMobile && (
-        <ProjectDrawer
-          open={drawerOpen}
-          onClose={() => setDrawerOpen(false)}
-          selectedProject={selectedProject}
-        />
-      )}
+      <ProjectViewer
+        open={viewerOpen}
+        onClose={() => setViewerOpen(false)}
+        project={selectedProject}
+      />
     </>
   );
 };

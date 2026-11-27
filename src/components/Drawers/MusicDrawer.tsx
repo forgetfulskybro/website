@@ -651,10 +651,8 @@ export default function MusicDrawer({
   );
 
   return (
-    <div>
-      <StyledDrawer anchor={"bottom"} open={open} onClose={onClose}>
-        {list()}
-      </StyledDrawer>
-    </div>
+    <StyledDrawer anchor={"bottom"} open={open} onClose={onClose}>
+      {list()}
+    </StyledDrawer>
   );
 }

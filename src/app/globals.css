@@ -14,6 +14,10 @@
   --z-drawer: 200;
   --z-overlay: 250;
   --z-modal: 300;
+  --accent-text: #9dbce8;
+  --accent-text-strong: #9871bd;
+  --accent-underline: rgba(157, 188, 232, 0.7);
+  --scrollbar-track: rgba(8, 8, 14, 0.9);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -79,27 +83,45 @@ a {
   }
 }
 
+@supports (-moz-appearance: none) {
+  html {
+    scrollbar-color: var(--accent-text-strong) var(--scrollbar-track);
+    scrollbar-width: thin;
+  }
+}
+
 ::-webkit-scrollbar {
   width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: radial-gradient(
-    circle at center,
-    #0a0a1f 0%,
-    #000000 100%
-  );
-  border-radius: 0 3px 3px 0;
-  box-shadow: inset 0 0 3px rgba(255, 255, 255, 0.15);
+  background: var(--scrollbar-track);
+  border-radius: 999px;
+  box-shadow: inset 0 0 3px rgba(255, 255, 255, 0.08);
 }
 
 ::-webkit-scrollbar-thumb {
   background: linear-gradient(
-    90deg,
-    #7d3bf6a2 0%,
-    #7f60fa52 100%
+    180deg,
+    var(--accent-text) 0%,
+    var(--accent-text-strong) 100%
   );
-  border-radius: 0 3px 3px 0;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #b6d0f0 0%, #a984cd 100%);
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
 }
 
 .main {
@@ -176,7 +198,7 @@ a {
 
 .artworkHigh,
 .artwork:hover {
-  background-color: rgba(52, 152, 219, 0.3) !important;
+  background-color: rgba(230, 168, 74, 0.28) !important;
   transition: 0.25s ease-in-out;
 }
 
@@ -189,7 +211,7 @@ a {
 
 .gamesHigh,
 .games:hover {
-  background-color: rgba(26, 188, 156, 0.3) !important;
+  background-color: rgba(52, 199, 123, 0.28) !important;
   transition: 0.25s ease-in-out;
 }
 
@@ -879,6 +901,61 @@ a {
   margin: 0;
 }
 
+.signatureAvatar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 202px;
+  height: 202px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 10%;
+  background-color: transparent;
+  color: inherit;
+  cursor: pointer;
+  outline: none;
+  text-decoration: none;
+  transition: border-color 0.3s ease-in-out,
+    background-color 0.3s ease-in-out;
+}
+
+.signatureAvatar:hover,
+.signatureAvatar:focus-visible {
+  border-color: rgba(131, 165, 215, 0.35);
+  background-color: rgba(131, 165, 215, 0.03);
+}
+
+.signatureAvatar:focus-visible {
+  outline: 1px solid rgba(131, 165, 215, 0.55);
+  outline-offset: 3px;
+}
+
+.signatureAvatarArt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 200px;
+  height: 200px;
+  pointer-events: none;
+}
+
+.signatureAvatarArt img {
+  display: block;
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+}
+
+.signatureCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  pointer-events: none;
+  filter: drop-shadow(0 0 6px rgba(131, 165, 215, 0.28));
+}
+
 .collectionPage {
   width: 900px;
   max-width: 100%;
@@ -1017,9 +1094,21 @@ a {
   width: 99%;
 }
 .Blue {
-  background-image: linear-gradient(to right, #83a5d7, #684179);
+  background-image: linear-gradient(
+    90deg,
+    var(--accent-text) 0%,
+    var(--accent-text-strong) 100%
+  );
   color: transparent;
   background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.homeAccent {
+  text-decoration: underline dotted var(--accent-underline);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
 }
 
 .spotify {
@@ -1063,20 +1152,8 @@ a {
     text-align: center;
   }
 
-  .projectTags {
-    align-items: center;
-    border-radius: 3px;
-    float: left;
-    font-size: 12px;
-    font-weight: 600;
-    height: fit-content;
-    margin-bottom: 6px;
-    margin-left: 8px;
-    margin-top: 4px;
-    padding: 2px;
-    text-align: left;
-    text-align: center;
-    width: fit-content;
+  .projectCard {
+    height: 168px;
   }
   .description {
     margin-left: 10px;
@@ -1139,10 +1216,14 @@ a {
 
 .birthdayTitle {
   font-size: 16px;
-  background: linear-gradient(to right, #83a5d7, #684179);
+  background: linear-gradient(
+    90deg,
+    var(--accent-text) 0%,
+    var(--accent-text-strong) 100%
+  );
+  background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  background-clip: text;
 }
 
 .birthdayCountdown {
@@ -1217,7 +1298,11 @@ a {
 
 .birthdayProgressBar {
   height: 100%;
-  background: linear-gradient(90deg, #83a5d7, #684179);
+  background: linear-gradient(
+    90deg,
+    var(--accent-text) 0%,
+    var(--accent-text-strong) 100%
+  );
   border-radius: 2px;
 }
 
@@ -1485,7 +1570,7 @@ a {
 
 .artwork.high,
 .artwork:hover {
-  background-color: rgba(52, 152, 219, 0.3);
+  background-color: rgba(230, 168, 74, 0.28);
   transition: 0.25s ease-in-out;
 }
 
@@ -2899,6 +2984,188 @@ input[type="range"][aria-label="GIF speed"]::-moz-range-track {
   margin-top: 4px;
 }
 
+.projectViewer {
+  padding: 20px 22px;
+}
+
+.projectViewerHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.projectViewerIcon {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.projectViewerHeading {
+  flex: 1;
+  min-width: 0;
+}
+
+.projectViewerTitle {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.projectViewerSubhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.projectViewerFlag {
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.projectViewerTimeline {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.72rem;
+}
+
+.projectViewerScroll {
+  max-height: 58vh;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.projectViewerLabel {
+  margin-bottom: 6px;
+  opacity: 0.6;
+  font-size: 0.68rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.projectViewerDesc {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  white-space: pre-line;
+  overflow: visible;
+}
+
+.projectViewerStats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 8px;
+  margin-top: 14px;
+}
+
+.projectViewerStat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 6px 8px;
+  border-radius: 7px;
+  background-color: rgba(255, 255, 255, 0.025);
+}
+
+.projectViewerStatLabel {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.58rem;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.projectViewerStatValue {
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.78rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.projectViewerTags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding-top: 12px;
+}
+
+.projectViewerTags .projectViewerLabel {
+  margin-bottom: 0;
+  margin-right: 2px;
+}
+
+.projectViewerTag {
+  padding: 3px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 5px;
+  color: #fff;
+  font-size: 0.66rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.projectViewerFooter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.projectViewerButton {
+  padding: 7px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 0.82rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.projectViewerButton:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 520px) {
+  .projectViewer {
+    padding: 16px;
+  }
+
+  .projectViewerIcon {
+    width: 46px;
+    height: 46px;
+  }
+
+  .projectViewerTitle {
+    font-size: 1.05rem;
+  }
+
+  .projectViewerFooter {
+    justify-content: stretch;
+  }
+
+  .projectViewerButton {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+}
+
 /* Music card loading equalizer */
 .homeStatusCard {
   --home-cover-size: 72px;
@@ -3033,16 +3300,62 @@ input[type="range"][aria-label="GIF speed"]::-moz-range-track {
 
 @media (max-width: 520px) {
   .animeViewerCover {
-    width: 110px;
+    width: 130px;
     margin: 0;
   }
 
   .animeViewerTop {
-    gap: 12px;
+    display: block;
+    --anime-viewer-cover-width: 130px;
+  }
+
+  .animeViewerTop > div:first-child {
+    float: left;
+    width: var(--anime-viewer-cover-width);
+    margin: 0 12px 8px 0;
+  }
+
+  .animeViewerInfo {
+    display: contents;
+  }
+
+  .animeViewerInfo .animeViewerMeta {
+    margin: 0 0 8px;
+  }
+
+  .animeViewerProgress {
+    margin-bottom: 8px;
   }
 
   .animeViewerStats {
-    grid-template-columns: minmax(0, 1fr);
+    display: block;
+    overflow: visible;
+  }
+
+  .animeViewerStats::after {
+    content: "";
+    display: block;
+    clear: both;
+  }
+
+  .animeViewerStat {
+    float: left;
+    width: calc(50% - 3px);
+    margin: 0 6px 6px 0;
+  }
+
+  .animeViewerStat:nth-child(2n) {
+    margin-right: 0;
+  }
+
+  .animeViewerStat:nth-child(-n + 2) {
+    width: calc(100% - var(--anime-viewer-cover-width) - 12px);
+    margin-right: 0;
+  }
+
+  .animeViewerStat:last-child:nth-child(odd) {
+    width: 100%;
+    margin-right: 0;
   }
 
   .animeSummaryStat {

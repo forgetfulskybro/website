@@ -7,6 +7,7 @@ import { LastFM } from "@/components/layout/LastFM";
 import { Waka } from "@/components/layout/WakaTime";
 import { LastFMSong } from "@/hooks/LastFMSong";
 import Lyrics from "@/components/Lyrics/Lyrics";
+import SignatureReveal from "@/components/SignatureReveal";
 import Image from "next/image";
 
 export default function HomeClient() {
@@ -28,7 +29,7 @@ export default function HomeClient() {
         <>
           {before}
           <Tooltip content="June 29th, 2004" placement="top">
-            <strong style={{ textDecoration: "underline", textDecorationStyle: "dotted", textDecorationColor: "#BA8D2B" }} className="Blue">{age}</strong>
+            <strong className="Blue homeAccent">{age}</strong>
           </Tooltip>
           {after}
         </>
@@ -41,7 +42,7 @@ export default function HomeClient() {
       <>
         {before}
         <Tooltip content="June 29th, 2004" placement="top">
-          <strong style={{ textDecoration: "underline", textDecorationStyle: "dotted", textDecorationColor: "#BA8D2B" }} className="Blue">{age}</strong>
+          <strong className="Blue homeAccent">{age}</strong>
         </Tooltip>
         {after}
       </>
@@ -87,13 +88,13 @@ export default function HomeClient() {
               <div className="sizing">
                 Hello, my name is{" "}
                 <Tooltip content="or ForGetFul" placement="top">
-                  <strong style={{ textDecoration: "underline", textDecorationStyle: "dotted", textDecorationColor: "#BA8D2B" }} className="Blue">ForGetFulSkyBro</strong>
+                  <strong className="Blue homeAccent">ForGetFulSkyBro</strong>
                 </Tooltip>
                 {" or "}
                 <strong className="Blue">Sky</strong> for short. {birthday()} and I&apos;ve
                 been coding for{" "}
                 <Tooltip content="August 3rd, 2019" placement="top">
-                  <strong style={{ textDecoration: "underline", textDecorationStyle: "dotted", textDecorationColor: "#BA8D2B" }} className="Blue">{codingYears}</strong>
+                  <strong className="Blue homeAccent">{codingYears}</strong>
                 </Tooltip>{" "}
                 years. I enjoy creating open source projects on my free time or
                 whenever I&apos;m not lazy.
@@ -103,29 +104,7 @@ export default function HomeClient() {
               </div>
             </div>
             <div className="homePortrait flexGrid centered">
-              <span
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  backgroundColor: "transparent",
-                  border: "1px solid rgba(255,255,255,0.05)",
-                  borderRadius: "10%",
-                  transition:
-                    "opacity 0.25s ease-in-out, transform 0.25s ease-in-out, border-color 0.25s ease-in-out",
-                }}
-              >
-                <Image
-                  className="hide highlight"
-                  src="/DSG/DSG Forward Smirk.png"
-                  height={240}
-                  width={240}
-                  style={{ height: "auto", width: 200 }}
-                  draggable={false}
-                  alt="Avatar"
-                  priority
-                />
-              </span>
+              <SignatureReveal />
             </div>
           </div>
 

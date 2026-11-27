@@ -309,6 +309,7 @@ export default function Lyrics({
                 }}
                 ref={lyricsContainerRef}
               >
+                {parsedSyncLyrics.length > 0 && syncButton}
                 <DialogContentText
                   sx={{
                     color: "#fff",
@@ -339,7 +340,6 @@ export default function Lyrics({
                 >
                   {parsedSyncLyrics.length > 0 ? (
                     <>
-                      {syncButton}
                       {parsedSyncLyrics.map((line, idx) => {
                         const isCurrent = idx === currentLineIndex;
                         return (
