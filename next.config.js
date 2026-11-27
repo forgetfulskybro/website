@@ -2,6 +2,14 @@
 const nextConfig = {
   serverExternalPackages: ["sharp"],
   devIndicators: false,
+  async headers() {
+    return [
+      {
+        source: "/.well-known/strafe-verify",
+        headers: [{ key: "Content-Type", value: "text/plain; charset=utf-8" }],
+      },
+    ];
+  },
   outputFileTracingExcludes: {
     "**/*": ["./public/**"],
   },
