@@ -5,10 +5,8 @@
 import { NextResponse } from "next/server";
 import { getLatestSong } from "./LastFMData";
 
-export const runtime = "edge";
-/**
- * A Route Handler fetching the latest song I listened to from Last.fm.
- */
+export const runtime = "nodejs";
+
 export async function GET() {
   const song = await getLatestSong();
   return song

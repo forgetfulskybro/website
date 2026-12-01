@@ -1,6 +1,7 @@
 import { Vanta } from "@vanta-dev/node";
 
 const apiKey = process.env.VANTA;
+const apiUrl = "https://vantapi.pancake.wtf";
 
 function disabledVanta(): Vanta {
   const noop = () => Promise.resolve();
@@ -20,6 +21,7 @@ function disabledVanta(): Vanta {
 export const vanta = apiKey
   ? new Vanta({
       apiKey,
+      apiUrl,
       onDeliveryError: (error) => {
         console.error(error, "Failed to deliver events to Vanta");
       },
