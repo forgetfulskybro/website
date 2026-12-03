@@ -8,10 +8,12 @@ import { Waka } from "@/components/layout/WakaTime";
 import { LastFMSong } from "@/hooks/LastFMSong";
 import Lyrics from "@/components/Lyrics/Lyrics";
 import SignatureReveal from "@/components/SignatureReveal";
+import { useDSGAvatar } from "@/hooks/useDSGAvatar";
 import Image from "next/image";
 
 export default function HomeClient() {
   const lastFMSongData = LastFMSong();
+  const avatar = useDSGAvatar();
 
   function calcAge(dateString: Date) {
     const startDate = +new Date(dateString);
@@ -76,7 +78,7 @@ export default function HomeClient() {
                 >
                   <Image
                     className="hiding"
-                    src="/DSG/DSG Forward Smirk.png"
+                    src={avatar}
                     height={140}
                     width={140}
                     draggable={false}

@@ -3,6 +3,7 @@
 import { m } from "framer-motion";
 import Image from "next/image";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useDSGAvatar } from "@/hooks/useDSGAvatar";
 
 const CANVAS_SIZE = 202;
 
@@ -37,6 +38,7 @@ export default function SignatureReveal({
   const stopRef = useRef<() => void>(() => {});
   const activeRef = useRef(false);
   const [active, setActive] = useState(false);
+  const avatar = useDSGAvatar();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -323,7 +325,7 @@ export default function SignatureReveal({
         transition={{ duration: 0.38, ease: "easeInOut" }}
       >
         <Image
-          src="/DSG/DSG Forward Smirk.png"
+          src={avatar}
           width={200}
           height={200}
           draggable={false}
