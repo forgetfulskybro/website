@@ -13,10 +13,6 @@ type GIFEncoderInstance = {
 
 type GIFEncoderFactory = (opts?: object) => GIFEncoderInstance;
 
-/**
- * Client-side GIF export from still image URLs.
- * Uses gifenc from unpkg at runtime. Images must allow CORS.
- */
 export async function exportGif(options: {
   stillImages: string[];
   gifSpeed: number;

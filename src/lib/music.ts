@@ -179,3 +179,150 @@ export async function getRecentlyPlayedSongs(
     return [];
   }
 }
+
+export interface PlayedSongsPage {
+  songs: PlayedSong[];
+  nextCursor: string | null;
+  hasMore: boolean;
+}
+
+export async function getPlayedSongsPage({
+  limit = 25,
+  cursor,
+}: {
+  limit?: number;
+  cursor?: string;
+} = {}): Promise<PlayedSongsPage> {
+  if (!process.env.VANTA) {
+    return { songs: [], nextCursor: null, hasMore: false };
+  }
+
+  try {
+    const response = await vanta.queryEvents({
+      filters: filter("type", "equals", SONG_EVENT),
+      sort: [{ field: "timestamp", direction: "desc" }],
+      pagination: {
+        limit: Math.min(Math.max(Math.round(limit), 1), 50),
+        ...(cursor ? { cursor } : {}),
+      },
+    });
+
+    const nextCursor = response.pagination?.nextCursor ?? null;
+
+    return {
+      songs: response.data
+        .map((event) => toPlayedSong(event))
+        .filter((song): song is PlayedSong => Boolean(song)),
+      nextCursor,
+      hasMore: Boolean(response.pagination?.hasMore && nextCursor),
+    };
+  } catch (error) {
+    console.error("Failed to read the played songs from Vanta:", error);
+    return { songs: [], nextCursor: null, hasMore: false };
+  }
+}
+
+export interface SongLyrics {
+  lyrics: string | null;
+  syncLyrics: string | null;
+}
+
+const LYRICS_TTL = 6 * 60 * 60 * 1000;
+const LYRICS_CACHE_LIMIT = 250;
+const lyricsCache = new Map<
+  string,
+  { cachedAt: number; lyrics: SongLyrics }
+>();
+
+async function fetchJson<T>(url: string): Promise<T | undefined> {
+  try {
+    const response = await fetch(url, { cache: "no-store" });
+    if (!response.ok) return;
+
+    return (await response.json()) as T;
+  } catch {
+    return;
+  }
+}
+
+async function fetchSongLyrics(
+  artist: string,
+  title: string,
+  duration?: number
+): Promise<SongLyrics> {
+  let rawLyrics: any;
+  const lyricsApi = process.env.LYRICS_API?.replace(/\/$/, "");
+  const lyricsApiTwo = process.env.LYRICS_API_2?.replace(/\/$/, "");
+
+  try {
+    if (lyricsApiTwo && duration && duration > 0) {
+      rawLyrics = await fetchJson(
+        `${lyricsApiTwo}/api/get?artist_name=${encodeURIComponent(
+          artist
+        )}&track_name=${encodeURIComponent(title)}&duration=${
+          duration / 1000
+        }`
+      );
+    }
+
+    const hasLyrics =
+      rawLyrics?.plainLyrics || rawLyrics?.syncedLyrics || rawLyrics?.lyrics;
+
+    if (
+      lyricsApi &&
+      (!rawLyrics || rawLyrics.statusCode === 404 || !hasLyrics)
+    ) {
+      rawLyrics = await fetchJson(
+        `${lyricsApi}/api/lyrics?query=${encodeURIComponent(
+          title
+        )}&query=${encodeURIComponent(artist)}`
+      );
+    }
+  } catch (error: any) {
+    console.error("Lyrics API Error:", error.message);
+  }
+
+  const plainLyrics =
+    typeof rawLyrics?.plainLyrics === "string" ? rawLyrics.plainLyrics : null;
+  const fallbackLyrics =
+    typeof rawLyrics?.lyrics === "string"
+      ? rawLyrics.lyrics.includes(`Contributors${title} Lyrics`)
+        ? rawLyrics.lyrics.split(`Contributors${title} Lyrics`)[1]
+        : rawLyrics.lyrics
+      : null;
+
+  return {
+    lyrics: plainLyrics || fallbackLyrics || null,
+    syncLyrics:
+      typeof rawLyrics?.syncedLyrics === "string"
+        ? rawLyrics.syncedLyrics
+        : null,
+  };
+}
+
+export async function getSongLyrics(
+  artist: string,
+  title: string,
+  duration?: number
+): Promise<SongLyrics> {
+  const key = `${artist.trim().toLowerCase()}|${title
+    .trim()
+    .toLowerCase()}|${duration ? Math.round(duration / 1000) : ""}`;
+  const cached = lyricsCache.get(key);
+
+  if (cached && Date.now() - cached.cachedAt < LYRICS_TTL) {
+    lyricsCache.delete(key);
+    lyricsCache.set(key, cached);
+    return cached.lyrics;
+  }
+
+  const lyrics = await fetchSongLyrics(artist, title, duration);
+  lyricsCache.set(key, { cachedAt: Date.now(), lyrics });
+
+  if (lyricsCache.size > LYRICS_CACHE_LIMIT) {
+    const oldestKey = lyricsCache.keys().next().value;
+    if (oldestKey) lyricsCache.delete(oldestKey);
+  }
+
+  return lyrics;
+}
