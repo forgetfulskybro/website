@@ -159,15 +159,11 @@ function parseSyncedLyrics(raw?: string | null): LyricLine[] {
 
   lines.sort((a, b) => a.time - b.time);
 
-  // Timestamped lines without text mark instrumental passages, so keep one
-  // marker per passage and render it as a music note between the lyrics.
   const kept = lines.filter(
     (line, index) =>
       line.text !== "" || index === 0 || lines[index - 1].text !== ""
   );
 
-  // A trailing blank marker only marks the end of the file, so don't show a
-  // music note after the last lyric line.
   if (kept.some((line) => line.text !== "")) {
     while (kept.length > 0 && kept[kept.length - 1].text === "") kept.pop();
   }
@@ -380,8 +376,6 @@ export default function MusicHistory({
     const seen = new Set<string>();
     const collected: PlayedSong[] = [];
 
-    // The retired now-playing tracks sit right below the current one until
-    // the history endpoint has recorded them.
     for (const song of [liveSong, ...retiredLiveSongs, ...rawSongs]) {
       if (!song) continue;
 
@@ -402,8 +396,6 @@ export default function MusicHistory({
     setSelection(songs[0]);
   }, [songs, selection]);
 
-  // When the current track changes, keep the old one in the list under the new
-  // now-playing row and follow the new track if the open song was playing.
   useEffect(() => {
     const previousLiveKey = previousLiveKeyRef.current;
     const previousLiveSong = previousLiveSongRef.current;
