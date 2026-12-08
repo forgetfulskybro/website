@@ -19,7 +19,7 @@ import ArrowBackRoundedIcon from "@mui/icons-material/ArrowBackRounded";
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
 import MusicNoteRoundedIcon from "@mui/icons-material/MusicNoteRounded";
 import OpenInNewRoundedIcon from "@mui/icons-material/OpenInNewRounded";
-import { formatDistanceToNow, isYesterday } from "date-fns";
+import { format, formatDistanceToNow, isToday, isYesterday } from "date-fns";
 import type { Response } from "@/app/api/lastfm/LastFMData";
 import type { PlayedSong } from "@/lib/music";
 import { formatDuration } from "../Lyrics/utils";
@@ -84,9 +84,18 @@ function relativeTime(playedAt: number) {
   try {
     const date = new Date(playedAt);
 
-    return isYesterday(date)
-      ? "Yesterday"
-      : capitalize(formatDistanceToNow(date, { addSuffix: true }));
+    if (isToday(date)) {
+      return capitalize(formatDistanceToNow(date, { addSuffix: true }));
+    }
+
+    const time = format(date, "h:mm a");
+    if (isYesterday(date)) return `Yesterday at ${time}`;
+
+    const day = format(
+      date,
+      date.getFullYear() === new Date().getFullYear() ? "MMM d" : "MMM d, yyyy"
+    );
+    return `${day} at ${time}`;
   } catch {
     return "";
   }

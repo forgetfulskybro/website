@@ -338,6 +338,8 @@ a {
 
 .projectCard:hover {
   cursor: pointer;
+  background-color: rgba(255, 97, 97, 0.18);
+  border-color: rgba(255, 97, 97, 0.35);
 }
 
 .flags {
@@ -442,6 +444,11 @@ a {
   margin: 4px;
   transition: all 0.25s ease-in-out;
   cursor:pointer;
+}
+
+.gameCard:not(.animeCard):not(.animeMoreCard):hover {
+  background-color: rgba(52, 199, 123, 0.18);
+  border-color: rgba(52, 199, 123, 0.35);
 }
 
 .gameIcon {
@@ -2442,6 +2449,10 @@ input[type="range"][aria-label="GIF speed"]::-moz-range-track {
   overflow: hidden;
 }
 
+.artworkCard:hover {
+  background-color: rgba(230, 168, 74, 0.18);
+  border-color: rgba(230, 168, 74, 0.35);
+}
 
 .artworkTitle {
   font-size: 16px;
