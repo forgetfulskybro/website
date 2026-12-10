@@ -8,6 +8,12 @@ export interface ArtworkData {
 
 export const artworks: ArtworkData[] = [
   {
+    id: "artwork-Omi",
+    title: "Omi - Cyberpunk Edgerunners II",
+    dateCreated: "12/10/2026",
+    images: ["/Omi/Omi 35.png", "/Omi/Omi 34.png", "/Omi/Omi 33.png", "/Omi/Omi 32.png", "/Omi/Omi 31.png", "/Omi/Omi 30.png", "/Omi/Omi 29.png", "/Omi/Omi 28.png", "/Omi/Omi 27.png", "/Omi/Omi 26.png", "/Omi/Omi 25.png", "/Omi/Omi 24.png", "/Omi/Omi 23.png", "/Omi/Omi 22.png", "/Omi/Omi 21.png", "/Omi/Omi 20.png", "/Omi/Omi 19.png", "/Omi/Omi 18.png", "/Omi/Omi 17.png", "/Omi/Omi 16.png", "/Omi/Omi 15.png", "/Omi/Omi 14.png", "/Omi/Omi 13.png", "/Omi/Omi 12.png", "/Omi/Omi 11.png", "/Omi/Omi 10.png", "/Omi/Omi 9.png", "/Omi/Omi 8.png", "/Omi/Omi 7.png", "/Omi/Omi 6.png", "/Omi/Omi 5.png", "/Omi/Omi 4.png", "/Omi/Omi 3.png", "/Omi/Omi 2.png", "/Omi/Omi 1.png"]
+  },
+  {
     id: "artwork-Rikka",
     title: "Rikka Takanashi - Love, Chunibyo & Other Delusions",
     dateCreated: "11/15/2026",
