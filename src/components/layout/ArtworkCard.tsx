@@ -105,6 +105,7 @@ function ArtworkMedia({
           draggable={false}
           onLoad={() => setLoaded(true)}
           className={className}
+          unoptimized
         />
       )}
 
