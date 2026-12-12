@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useRef, useState, type Ref } from "react";
-import Image from "next/image";
 import { ArtworkData } from "../ArtworkArray";
 
 interface ArtworkCardProps {
@@ -10,6 +9,9 @@ interface ArtworkCardProps {
 
 const isVideoUrl = (url: string) =>
   /\.(mp4|webm|ogg|mov)(\?|$)/i.test(url) || url.includes("video/");
+
+const thumbnailUrl = (url: string) =>
+  isVideoUrl(url) ? url : `/thumbnails${url}.webp`;
 
 function ArtworkMedia({
   src,
@@ -25,6 +27,7 @@ function ArtworkMedia({
   remainingCount: number;
 }) {
   const [loaded, setLoaded] = useState(false);
+  const [imgSrc, setImgSrc] = useState(() => thumbnailUrl(src));
   const mediaRef = useRef<HTMLImageElement | HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -93,19 +96,21 @@ function ArtworkMedia({
           </div>
         </>
       ) : (
-        <Image
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
           ref={mediaRef as Ref<HTMLImageElement>}
           width={280}
           height={280}
-          sizes="280px"
           loading="lazy"
           decoding="async"
-          src={src}
+          src={imgSrc}
           alt={`${title} ${index + 1}`}
           draggable={false}
           onLoad={() => setLoaded(true)}
+          onError={() => {
+            if (imgSrc !== src) setImgSrc(src);
+          }}
           className={className}
-          unoptimized
         />
       )}
 

@@ -4,6 +4,9 @@
   "scripts": {
     "dev": "next dev --webpack",
     "build": "next build --webpack",
+    "predev": "npm run artwork-thumbs",
+    "prebuild": "npm run artwork-thumbs",
+    "artwork-thumbs": "node scripts/generate-artwork-thumbs.mjs",
     "start": "next start",
     "lint": "next lint"
   },
