@@ -17,6 +17,89 @@ import {
 import { exportGif } from "./exportGif";
 import VideoPlayer from "./VideoPlayer";
 
+const previewPath = (src: string) =>
+  /^\/.*\.(png|jpe?g|webp)$/i.test(src) ? `/thumbnails${src}.webp` : null;
+
+type ArtworkImageProps = {
+  src: string;
+  alt: string;
+  fit?: "cover" | "contain";
+  fill?: boolean;
+  priority?: boolean;
+  className?: string;
+  style?: React.CSSProperties;
+  onClick?: React.MouseEventHandler<HTMLImageElement>;
+  onPointerDown?: React.PointerEventHandler<HTMLImageElement>;
+  onPointerMove?: React.PointerEventHandler<HTMLImageElement>;
+  onPointerUp?: React.PointerEventHandler<HTMLImageElement>;
+  onWheel?: React.WheelEventHandler<HTMLImageElement>;
+};
+
+function ArtworkImage({
+  src,
+  alt,
+  fit = "cover",
+  fill = true,
+  priority = false,
+  className,
+  style,
+  onClick,
+  onPointerDown,
+  onPointerMove,
+  onPointerUp,
+  onWheel,
+}: ArtworkImageProps) {
+  const preview = previewPath(src);
+  const fillStyle: React.CSSProperties = fill
+    ? {
+        position: "absolute",
+        inset: 0,
+        width: "100%",
+        height: "100%",
+        objectFit: fit,
+        zIndex: 1,
+      }
+    : { position: "relative", width: "100%", height: "auto", zIndex: 1 };
+
+  return (
+    <>
+      {preview && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={preview}
+          alt=""
+          aria-hidden="true"
+          draggable={false}
+          style={{
+            position: "absolute",
+            inset: 0,
+            width: "100%",
+            height: "100%",
+            objectFit: fit,
+            zIndex: 0,
+            pointerEvents: "none",
+          }}
+        />
+      )}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={src}
+        alt={alt}
+        loading={priority ? "eager" : "lazy"}
+        decoding="async"
+        draggable={false}
+        className={className}
+        style={{ ...fillStyle, ...style }}
+        onClick={onClick}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onWheel={onWheel}
+      />
+    </>
+  );
+}
+
 export type { ImageViewerProps } from "./utils";
 
 export default function ImageViewer({
@@ -642,13 +725,10 @@ export default function ImageViewer({
                               </div>
                             </>
                           ) : (
-                            <Image
+                            <ArtworkImage
                               src={src}
                               alt={`${title} ${index + 1}`}
-                              fill
-                              sizes={`${cellSize}px`}
-                              style={{ objectFit: "cover" }}
-                              draggable={false}
+                              fit="cover"
                             />
                           )}
                         </button>
@@ -694,13 +774,10 @@ export default function ImageViewer({
                               opacity: 0.35,
                             }}
                           >
-                            <Image
+                            <ArtworkImage
                               src={stillImages[stillImages.length - 1]}
                               alt=""
-                              fill
-                              sizes={`${cellSize}px`}
-                              style={{ objectFit: "cover" }}
-                              draggable={false}
+                              fit="cover"
                             />
                           </div>
                         )}
@@ -798,13 +875,10 @@ export default function ImageViewer({
                           inset: 0,
                         }}
                       >
-                        <Image
+                        <ArtworkImage
                           src={stillImages[gifIndex]}
                           alt={`${title} GIF frame ${gifIndex + 1}`}
-                          fill
-                          sizes="90vw"
-                          style={{ objectFit: "contain" }}
-                          draggable={false}
+                          fit="contain"
                           priority
                         />
                       </m.div>
@@ -993,12 +1067,12 @@ export default function ImageViewer({
                   {isVideo ? (
                     <VideoPlayer src={currentSrc} isMobile={isMobile} />
                   ) : (
-                    <Image
+                    <ArtworkImage
                       src={currentSrc}
                       alt={title}
-                      width={0}
-                      height={0}
-                      sizes="100vw"
+                      fit="contain"
+                      fill={false}
+                      priority
                       className={`artworkViewerImage ${zoom > 1 ? "zoomed" : ""} ${isDragging ? "dragging" : ""}`}
                       style={{
                         transform: `scale(${zoom}) translate(${pos.x}px, ${pos.y}px)`,
