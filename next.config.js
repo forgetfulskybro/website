@@ -2,6 +2,12 @@
 const nextConfig = {
   serverExternalPackages: ["sharp"],
   devIndicators: false,
+  async redirects() {
+    return [
+      { source: "/info/games", destination: "/games", permanent: true },
+      { source: "/info/anime", destination: "/anime", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

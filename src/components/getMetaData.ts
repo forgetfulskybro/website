@@ -29,12 +29,12 @@ export function getMetadata(path: string): {
       description:
         "Information about what music I'm listening to, recent games I've played, and WakaTime stats.",
     },
-    "/info/games": {
+    "/games": {
       title: "Sky // games",
       description:
         "Showcases all story games I've played in the last few years or so with reviews and ratings.",
     },
-    "/info/anime": {
+    "/anime": {
       title: "Sky // anime",
       description:
         "All the anime I've watched, with my ratings and synopses.",

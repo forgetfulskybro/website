@@ -6,7 +6,7 @@ import React from "react";
 
 export const MoreGames: React.FC = () => {
   return (
-    <Link href={"/info/games"}>
+    <Link href={"/games"}>
       <m.div
         className="gameCard flex boxes"
         style={{

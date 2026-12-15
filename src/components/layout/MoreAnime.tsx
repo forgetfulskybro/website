@@ -6,7 +6,7 @@ import React from "react";
 
 export const MoreAnime: React.FC = () => {
   return (
-    <Link href={"/info/anime"}>
+    <Link href={"/anime"}>
       <m.div
         className="gameCard animeMoreCard flex boxes"
         whileHover="hover"

@@ -30,13 +30,13 @@ const navItems: NavItem[] = [
     name: "Games",
     class: "games",
     src: "Gamepad",
-    path: "/info/games",
+    path: "/games",
   },
   {
     name: "Anime",
     class: "anime",
     src: "Anime",
-    path: "/info/anime",
+    path: "/anime",
   },
 ];
 

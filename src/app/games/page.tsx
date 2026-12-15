@@ -5,7 +5,7 @@ import { collageUrl } from "@/lib/og/collage-url";
 import { featuredGameItems } from "@/lib/og/featured";
 import GamesClient from "./GamesClient";
 
-const { title, description } = getMetadata("/info/games");
+const { title, description } = getMetadata("/games");
 
 export const metadata: Metadata = {
   title,
@@ -17,13 +17,13 @@ export default function GamesPage() {
 
   return (
     <>
-      <DiscordEmbed path="info/games">
+      <DiscordEmbed path="games">
         <DiscordEmbed.title>{title}</DiscordEmbed.title>
         <DiscordEmbed.subtitle>Most recent games</DiscordEmbed.subtitle>
         <DiscordEmbed.image src={collageImage} description="Most recent games" />
         <DiscordEmbed.content>{description}</DiscordEmbed.content>
         <DiscordEmbed.buttons>
-          <DiscordEmbed.button label="View games" url={`${SITE_URL}/info/games`} />
+          <DiscordEmbed.button label="View games" url={`${SITE_URL}/games`} />
         </DiscordEmbed.buttons>
       </DiscordEmbed>
       <GamesClient />
