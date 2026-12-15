@@ -24,27 +24,6 @@ export const useShootingStars = () => {
       return id;
     };
 
-    const moon = document.createElement("div");
-    moon.className = "moon";
-    container.appendChild(moon);
-
-    let angle = Math.random() * 2 * Math.PI;
-    const radiusX = 20 + Math.random() * 30;
-    const radiusY = 15 + Math.random() * 20;
-    const speed = 0.001 + Math.random() * 0.002;
-    const centerX = 50;
-    const centerY = 50;
-    let moonRaf = 0;
-
-    const animateMoon = () => {
-      angle += speed;
-      const x = centerX + radiusX * Math.cos(angle);
-      const y = centerY + radiusY * Math.sin(angle);
-      moon.style.cssText = `left:${x}vw;top:${y}vh`;
-      moonRaf = requestAnimationFrame(animateMoon);
-    };
-    moonRaf = requestAnimationFrame(animateMoon);
-
     const planet1 = document.createElement("div");
     planet1.className = "planet planet1";
     container.appendChild(planet1);
@@ -52,6 +31,68 @@ export const useShootingStars = () => {
     const planet2 = document.createElement("div");
     planet2.className = "planet planet2";
     container.appendChild(planet2);
+
+    const moon = document.createElement("div");
+    moon.className = "moon";
+    container.appendChild(moon);
+
+    // Pick the same planet for the whole local day so the moon moves
+    // between the blue and orange planets from one day to the next.
+    const getDailyPlanet = () => {
+      const now = new Date();
+      const dayKey = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}`;
+      let hash = 0;
+      for (let i = 0; i < dayKey.length; i++) {
+        hash = (hash * 31 + dayKey.charCodeAt(i)) >>> 0;
+      }
+      return hash % 2 === 0 ? planet1 : planet2;
+    };
+
+    const orbitPlanet = getDailyPlanet();
+    const compact = window.innerWidth <= 600;
+    const orbitOffsetX = compact
+      ? 18 + Math.random() * 8
+      : 26 + Math.random() * 14;
+    const orbitSquash = 0.38 + Math.random() * 0.1;
+    const speed = 0.0032 + Math.random() * 0.0014;
+    let angle = Math.random() * 2 * Math.PI;
+    let orbit = { cx: 0, cy: 0, rx: 60, ry: 26, moonSize: 45 };
+
+    const measureOrbit = () => {
+      const rect = orbitPlanet.getBoundingClientRect();
+      const planetRadius = rect.width / 2;
+      const rx = planetRadius + orbitOffsetX;
+      orbit = {
+        cx: rect.left + planetRadius,
+        cy: rect.top + rect.height / 2,
+        rx,
+        ry: rx * orbitSquash,
+        moonSize: moon.offsetWidth || (compact ? 24 : 34),
+      };
+    };
+    measureOrbit();
+
+    const planetZIndex =
+      parseInt(window.getComputedStyle(orbitPlanet).zIndex, 10) || 0;
+
+    let moonRaf = 0;
+    const animateMoon = () => {
+      angle += speed;
+      const depth = Math.sin(angle);
+      const x = orbit.cx + orbit.rx * Math.cos(angle) - orbit.moonSize / 2;
+      const y = orbit.cy + orbit.ry * depth - orbit.moonSize / 2;
+      moon.style.cssText = `left:${x}px;top:${y}px`;
+      // Far half of the orbit (depth < 0) goes behind the planet.
+      moon.style.zIndex = String(
+        depth < 0 ? planetZIndex - 1 : planetZIndex + 1
+      );
+      const scale = 0.88 + 0.12 * ((depth + 1) / 2);
+      moon.style.transform = `scale(${scale})`;
+      moonRaf = requestAnimationFrame(animateMoon);
+    };
+    moonRaf = requestAnimationFrame(animateMoon);
+
+    window.addEventListener("resize", measureOrbit);
 
     const createStar = () => {
       const star = document.createElement("div");
@@ -101,6 +142,7 @@ export const useShootingStars = () => {
 
     return () => {
       cancelAnimationFrame(moonRaf);
+      window.removeEventListener("resize", measureOrbit);
       timeoutIds.forEach(clearTimeout);
       timeoutIds.clear();
       container.innerHTML = "";

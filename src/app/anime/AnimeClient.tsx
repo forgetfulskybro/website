@@ -12,19 +12,12 @@ export default function AnimeClient({ anime }: { anime: AnimeEntry[] }) {
       <div className="shootingStarContainer" ref={useShootingStars()} />
 
       <AppShell>
-        <div className="collectionPage">
-          <div
-            style={{ maxHeight: "80vh", fontSize: 14 }}
-            className="flexGrid flex boxes"
-          >
-            {anime.length > 0 ? (
-              <AllAnime anime={anime} />
-            ) : (
-              <div className="animeEmpty">
-                No anime to show yet.
-              </div>
-            )}
-          </div>
+        <div className="collectionPage animePage">
+          {anime.length > 0 ? (
+            <AllAnime anime={anime} />
+          ) : (
+            <div className="animeEmpty">No anime to show yet.</div>
+          )}
         </div>
       </AppShell>
     </main>
