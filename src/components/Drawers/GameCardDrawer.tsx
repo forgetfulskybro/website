@@ -64,7 +64,7 @@ export default function TemporaryDrawer({
               <Typography className="tooltip-title">Progress</Typography>
               {selectedGame && (
                 <Typography className="tooltip-text">
-                  {selectedGame.progress}
+                  {selectedGame.progress ?? "Not set"}
                 </Typography>
               )}
             </Box>

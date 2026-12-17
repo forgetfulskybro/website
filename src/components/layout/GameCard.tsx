@@ -98,7 +98,9 @@ export const GameCard: React.FC<GamesProp> = ({ games }) => {
               }
             >
               <span className="gameCardProgressLabel">Progress</span>
-              <span className="gameCardProgressValue">{game.progress}</span>
+              <span className="gameCardProgressValue">
+                {game.progress ?? "Not set"}
+              </span>
             </div>
           </div>
         </button>
@@ -106,6 +108,7 @@ export const GameCard: React.FC<GamesProp> = ({ games }) => {
 
       {selectedGame && (
         <GameViewer
+          key={selectedGame.target}
           open={dialogOpen}
           onClose={handleCloseDialog}
           game={selectedGame}
