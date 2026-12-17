@@ -2748,11 +2748,11 @@ input[type="range"][aria-label="GIF speed"]::-moz-range-track {
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
-  gap: 10px;
+  gap: 8px;
   width: 100%;
-  padding: 14px 16px;
+  padding: 10px 12px;
   border: 1px solid rgba(2, 169, 255, 0.16);
-  border-radius: 14px;
+  border-radius: 12px;
   background:
     radial-gradient(
       120% 140% at 0% 0%,
@@ -2769,7 +2769,7 @@ input[type="range"][aria-label="GIF speed"]::-moz-range-track {
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 10px 16px;
+  gap: 8px 14px;
 }
 
 .animeTopHeading {
@@ -2780,7 +2780,7 @@ input[type="range"][aria-label="GIF speed"]::-moz-range-track {
 
 .animeTopTitle {
   margin: 0;
-  font-size: 22px;
+  font-size: 19px;
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: 0.2px;
@@ -2788,7 +2788,7 @@ input[type="range"][aria-label="GIF speed"]::-moz-range-track {
 
 .animeTopSubtitle {
   margin: 0;
-  font-size: 11px;
+  font-size: 10px;
   letter-spacing: 0.4px;
   color: rgba(255, 255, 255, 0.5);
 }
@@ -2796,28 +2796,28 @@ input[type="range"][aria-label="GIF speed"]::-moz-range-track {
 .animeTopStats {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 5px;
 }
 
 .animeTopStat {
   display: flex;
   flex-direction: column;
   gap: 1px;
-  padding: 6px 10px;
+  padding: 4px 8px;
   border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 8px;
+  border-radius: 7px;
   background-color: rgba(255, 255, 255, 0.035);
 }
 
 .animeTopStatValue {
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 700;
   line-height: 1.15;
 }
 
 .animeTopStatLabel {
-  font-size: 8.5px;
-  letter-spacing: 0.6px;
+  font-size: 7.5px;
+  letter-spacing: 0.5px;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.45);
   white-space: nowrap;
@@ -2827,14 +2827,14 @@ input[type="range"][aria-label="GIF speed"]::-moz-range-track {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   overflow: visible;
 }
 
 .animeDropdown {
   position: relative;
   flex: 0 1 auto;
-  min-width: 128px;
+  min-width: 112px;
   max-width: 100%;
   overflow: visible;
   z-index: 1;
@@ -2848,15 +2848,15 @@ input[type="range"][aria-label="GIF speed"]::-moz-range-track {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
   width: 100%;
-  padding: 8px 10px;
+  padding: 6px 8px;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
+  border-radius: 7px;
   background-color: rgba(0, 0, 0, 0.28);
   color: rgba(255, 255, 255, 0.85);
   font: inherit;
-  font-size: 12px;
+  font-size: 11.5px;
   text-align: left;
   cursor: pointer;
   outline: none;
@@ -2890,8 +2890,8 @@ input[type="range"][aria-label="GIF speed"]::-moz-range-track {
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: 14px;
-  height: 14px;
+  width: 12px;
+  height: 12px;
   color: rgba(255, 255, 255, 0.55);
 }
 
@@ -2911,7 +2911,7 @@ input[type="range"][aria-label="GIF speed"]::-moz-range-track {
 
 .animeDropdownMenu {
   position: absolute;
-  top: calc(100% + 6px);
+  top: calc(100% + 4px);
   left: 0;
   display: flex;
   flex-direction: column;
@@ -2919,10 +2919,10 @@ input[type="range"][aria-label="GIF speed"]::-moz-range-track {
   min-width: 100%;
   width: max-content;
   max-width: 240px;
-  max-height: 230px;
-  padding: 5px;
+  max-height: 210px;
+  padding: 4px;
   border: 1px solid rgba(2, 169, 255, 0.22);
-  border-radius: 10px;
+  border-radius: 8px;
   background-color: rgba(20, 20, 24, 0.96);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
   overflow-x: hidden;
@@ -2937,13 +2937,13 @@ input[type="range"][aria-label="GIF speed"]::-moz-range-track {
   justify-content: space-between;
   gap: 10px;
   width: 100%;
-  padding: 6px 9px;
+  padding: 5px 8px;
   border: none;
-  border-radius: 6px;
+  border-radius: 5px;
   background-color: transparent;
   color: rgba(255, 255, 255, 0.72);
   font: inherit;
-  font-size: 12px;
+  font-size: 11.5px;
   text-align: left;
   white-space: nowrap;
   cursor: pointer;
@@ -2984,16 +2984,16 @@ input[type="range"][aria-label="GIF speed"]::-moz-range-track {
 
 .animeSearchBox {
   position: relative;
-  flex: 1 1 200px;
+  flex: 1 1 180px;
   min-width: 0;
 }
 
 .animeSearchIcon {
   position: absolute;
   top: 50%;
-  left: 10px;
-  width: 14px;
-  height: 14px;
+  left: 9px;
+  width: 13px;
+  height: 13px;
   transform: translateY(-50%);
   fill: none;
   stroke: rgba(255, 255, 255, 0.45);
@@ -3004,13 +3004,13 @@ input[type="range"][aria-label="GIF speed"]::-moz-range-track {
 
 .animeSearchInput {
   width: 100%;
-  padding: 8px 10px 8px 30px;
+  padding: 6px 10px 6px 27px;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
+  border-radius: 7px;
   background-color: rgba(0, 0, 0, 0.28);
   color: #fff;
   font: inherit;
-  font-size: 12px;
+  font-size: 11.5px;
   outline: none;
   user-select: text;
   transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
@@ -3033,20 +3033,20 @@ input[type="range"][aria-label="GIF speed"]::-moz-range-track {
 .animeStatusTabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 4px;
 }
 
 .animeStatusTab {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 4px 10px;
+  gap: 4px;
+  padding: 3px 8px;
   border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: 999px;
   background-color: rgba(255, 255, 255, 0.04);
   color: rgba(255, 255, 255, 0.65);
   font: inherit;
-  font-size: 11px;
+  font-size: 10.5px;
   line-height: 1.5;
   cursor: pointer;
   transition:
@@ -3068,7 +3068,7 @@ input[type="range"][aria-label="GIF speed"]::-moz-range-track {
 
 .animeStatusTabCount {
   color: rgba(255, 255, 255, 0.45);
-  font-size: 10px;
+  font-size: 9.5px;
 }
 
 .animeStatusTab.active .animeStatusTabCount {
@@ -3080,7 +3080,7 @@ input[type="range"][aria-label="GIF speed"]::-moz-range-track {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  font-size: 10.5px;
+  font-size: 10px;
   color: rgba(255, 255, 255, 0.45);
 }
 
@@ -3090,7 +3090,7 @@ input[type="range"][aria-label="GIF speed"]::-moz-range-track {
   background: transparent;
   color: #7cc6ff;
   font: inherit;
-  font-size: 10.5px;
+  font-size: 10px;
   cursor: pointer;
 }
 
@@ -3708,24 +3708,64 @@ input[type="range"][aria-label="GIF speed"]::-moz-range-track {
   }
 
   .animeTop {
-    padding: 12px;
+    gap: 6px;
+    padding: 9px 10px;
   }
 
   .animeTopTitle {
-    font-size: 19px;
+    font-size: 17px;
+  }
+
+  .animeTopStats {
+    gap: 4px;
   }
 
   .animeTopStat {
-    flex: 1 1 calc(50% - 3px);
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 4px 6px;
+  }
+
+  .animeTopStatLabel {
+    white-space: normal;
+    line-height: 1.15;
+  }
+
+  .animeFilterBar {
+    gap: 5px;
   }
 
   .animeDropdown {
-    flex: 1 1 calc(50% - 4px);
+    flex: 1 1 calc(50% - 3px);
     min-width: 0;
+  }
+
+  .animeDropdownTrigger {
+    padding: 5px 8px;
+    font-size: 11px;
   }
 
   .animeDropdownMenu {
     max-width: calc(100vw - 60px);
+  }
+
+  .animeSearchInput {
+    padding: 6px 8px 6px 26px;
+    font-size: 11px;
+  }
+
+  .animeStatusTabs {
+    gap: 3px;
+  }
+
+  .animeStatusTab {
+    gap: 3px;
+    padding: 3px 7px;
+    font-size: 10px;
+  }
+
+  .animeStatusTabCount {
+    font-size: 9px;
   }
 }
 
@@ -3800,15 +3840,98 @@ input[type="range"][aria-label="GIF speed"]::-moz-range-track {
   margin-top: auto;
 }
 
+@media (max-width: 869px) {
+  .hiding.flexGrid.center.animeShell {
+    flex: 1 1 100%;
+    align-self: stretch;
+    align-items: flex-start;
+    align-content: flex-start;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .animeShell .description {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    margin-left: 0;
+  }
+
+  .animeShell .animePage {
+    width: 100%;
+    min-width: 0;
+    height: calc(100dvh - 76px);
+    margin-top: 0;
+    padding-top: 14px;
+  }
+}
+
 @media (max-width: 520px) {
+  .animeTopHead,
+  .animeFilterFoot > span {
+    display: none;
+  }
+
+  .animeFilterFoot:not(:has(.animeFilterClear)) {
+    display: none;
+  }
+
+  .animeFilterBar {
+    order: 1;
+  }
+
+  .animeStatusTabs {
+    order: 2;
+  }
+
+  .animeFilterFoot {
+    order: 3;
+  }
+
+  .animeGrid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    align-content: flex-start;
+    gap: 8px;
+    padding: 0 2px 4px;
+  }
+
   .animeFullCard {
-    flex: 0 0 46%;
-    width: 46%;
-    height: 410px;
+    flex: 0 0 calc(50% - 4px);
+    width: calc(50% - 4px);
+    min-width: 0;
+    max-width: calc(50% - 4px);
+    height: auto;
+    margin: 0;
+    padding: 6px;
   }
 
   .animeFullCover {
-    flex-basis: 254px;
-    height: 254px;
+    flex: 0 0 auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 3;
+    border-radius: 7px;
+  }
+
+  .animeFullInfo {
+    padding: 6px 2px 2px;
+  }
+
+  .animeFullTitle {
+    min-height: 0;
+    margin-bottom: 0;
+    font-size: 12px;
+    line-height: 1.25;
+  }
+
+  .animeFullMeta,
+  .animeFullInfo .animeWatchRow,
+  .animeRemaining,
+  .animeFullInfo .animeProgressTrack,
+  .animeFullInfo .animeRate {
+    display: none;
   }
 }

@@ -52,7 +52,11 @@ export default function AppShell({ children }: { children: ReactNode }) {
             <Navigation items={navItems} pathname={pathname} />
           </div>
 
-          <div className="hiding flexGrid center">
+          <div
+            className={`hiding flexGrid center${
+              pathname === "/anime" ? " animeShell" : ""
+            }`}
+          >
             <div className="description">{children}</div>
             <div
               className="hiding"
