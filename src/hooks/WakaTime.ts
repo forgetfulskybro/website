@@ -12,11 +12,11 @@ async function fetcher<JSON = any>(
 
 export function WakaTime(): Partial<WakaResponse> {
   const { data } = useSWR<WakaResponse>("/api/wakatime", fetcher, {
-    refreshInterval: 1000000,
+    refreshInterval: 600000,
     revalidateOnFocus: false,
     revalidateOnReconnect: false,
     revalidateIfStale: true,
-    dedupingInterval: 10000,
+    dedupingInterval: 60000,
   });
   return data ?? {};
 }

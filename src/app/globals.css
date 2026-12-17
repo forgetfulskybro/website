@@ -841,8 +841,236 @@ a {
   background-color: rgba(88, 101, 242, 0.2);
 }
 
+.homeWakaCard {
+  font: inherit;
+  cursor: pointer;
+}
+
 .homeWakaCard:hover {
   background-color: rgba(255, 97, 97, 0.2);
+}
+
+.wakaViewer {
+  padding: 20px 22px;
+  overflow: hidden;
+}
+
+.wakaViewerHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.wakaViewerHeading {
+  flex: 1;
+  min-width: 0;
+}
+
+.wakaViewerTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.wakaViewerTitle img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
+.wakaViewerSubtitle {
+  margin-top: 4px;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.72rem;
+}
+
+.wakaViewerTotal {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+.wakaViewerTotalValue {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.wakaViewerTotalLabel {
+  margin-top: 2px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.58rem;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.wakaViewerScroll {
+  max-height: 58vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.wakaViewerStats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 8px;
+}
+
+.wakaViewerStat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 7px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 7px;
+  background-color: rgba(255, 255, 255, 0.035);
+}
+
+.wakaViewerStatWide {
+  grid-column: 1 / -1;
+}
+
+.wakaViewerStatLabel {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.58rem;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.wakaViewerStatValue {
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.8rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wakaViewerSection {
+  margin-top: 14px;
+}
+
+.wakaViewerSectionTitle {
+  margin: 0 0 6px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.62rem;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+.wakaViewerList {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.wakaViewerListItem {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.wakaViewerListHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.76rem;
+}
+
+.wakaViewerListName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wakaViewerListValue {
+  flex-shrink: 0;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.7rem;
+}
+
+.wakaViewerBar {
+  height: 5px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.wakaViewerBarFill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff6b6b, #ff9f7a);
+}
+
+.wakaViewerChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.wakaViewerChip {
+  max-width: 100%;
+  padding: 3px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.68rem;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wakaViewerFooter {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.wakaViewerButton {
+  padding: 7px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  background: transparent;
+  color: #fff;
+  font-size: 0.82rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.wakaViewerButton:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 520px) {
+  .wakaViewer {
+    padding: 16px;
+  }
+
+  .wakaViewerScroll {
+    max-height: 62vh;
+  }
+
+  .wakaViewerFooter {
+    flex-wrap: wrap;
+  }
 }
 
 .homeStatusCover {
