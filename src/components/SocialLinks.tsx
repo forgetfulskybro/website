@@ -23,7 +23,7 @@ const links: { url: string; src: ReactElement; alt: string }[] = [
     alt: "Fluxer",
   },
   {
-    url: "https://app.strafe.chat/invite/vfDVBY4U",
+    url: "https://strafe.chat/invite/functious",
     src: (
       <>
         <StrafeIcon />

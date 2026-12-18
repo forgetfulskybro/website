@@ -30,7 +30,7 @@ export default function HomeClient() {
       return (
         <>
           {before}
-          <Tooltip content="June 29th, 2004" placement="top">
+          <Tooltip content="June 29th, 2004" placement="top" tapToOpen>
             <strong className="Blue homeAccent">{age}</strong>
           </Tooltip>
           {after}
@@ -43,7 +43,7 @@ export default function HomeClient() {
     return (
       <>
         {before}
-        <Tooltip content="June 29th, 2004" placement="top">
+        <Tooltip content="June 29th, 2004" placement="top" tapToOpen>
           <strong className="Blue homeAccent">{age}</strong>
         </Tooltip>
         {after}
@@ -89,13 +89,13 @@ export default function HomeClient() {
               </div>
               <div className="sizing">
                 Hello, my name is{" "}
-                <Tooltip content="or ForGetFul" placement="top">
+                <Tooltip content="or ForGetFul" placement="top" tapToOpen>
                   <strong className="Blue homeAccent">ForGetFulSkyBro</strong>
                 </Tooltip>
                 {" or "}
                 <strong className="Blue">Sky</strong> for short. {birthday()} and I&apos;ve
                 been coding for{" "}
-                <Tooltip content="August 3rd, 2019" placement="top">
+                <Tooltip content="August 3rd, 2019" placement="top" tapToOpen>
                   <strong className="Blue homeAccent">{codingYears}</strong>
                 </Tooltip>{" "}
                 years. I enjoy creating open source projects on my free time or

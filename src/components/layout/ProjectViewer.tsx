@@ -32,7 +32,9 @@ export default function ProjectViewer({
   const end = project.footer.end ?? "Present";
   const communityLabel = project.community?.includes("fluxer.gg")
     ? "Fluxer"
-    : "Discord";
+    : project.community?.includes("strafe.chat")
+      ? "Strafe"
+      : "Discord";
 
   return (
     <Dialog

@@ -4,6 +4,7 @@ enum TagType {
   Website = "Website",
   Application = "Application",
   FluxerBot = "Fluxer Bot",
+  StrafeBot = "Strafe Bot",
 }
 
 export enum FlagType {
@@ -17,6 +18,7 @@ const tagTypeColorMap: Record<TagType, string> = {
   [TagType.Website]: "#3B3E40",
   [TagType.Application]: "#533374",
   [TagType.FluxerBot]: "#4742D9",
+  [TagType.StrafeBot]: "#BFD159",
 };
 
 const flagTypeColorMap: Record<FlagType, string> = {
@@ -30,6 +32,7 @@ const tagTypeConversionMap = new Map<TagType, string>([
   [TagType.Website, "website"],
   [TagType.Application, "application"],
   [TagType.FluxerBot, "fluxer"],
+  [TagType.StrafeBot, "strafe"],
 ]);
 
 const flagTypeConversionMap = new Map<FlagType, string>([
@@ -64,6 +67,21 @@ export interface ProjectData {
 const useProjects = (): ProjectData[] => {
   return [
     {
+      target: "SF",
+      description: "Simple Strafe bot that has temp channels, reaction roles, autoroles, and more.",
+      title: "Functious",
+      image: "/Functious.png",
+      tags: [{ name: TagType.StrafeBot }, { name: TagType.Website }],
+      footer: {
+        start: "Nov 16, 2026",
+        end: "Present",
+      },
+      flags: [],
+      github: "https://github.com/forgetfulskybro/Functious-strafe",
+      community: "https://strafe.chat/invite/functious",
+      website: "https://functious.vercel.app",
+    },
+    {
       target: "FB",
       description: "Website for the Fluxer bot, Fishing Bucket which is for proxying messages.",
       title: "Fishing Bucket",
@@ -90,7 +108,7 @@ const useProjects = (): ProjectData[] => {
       },
       flags: [],
       github: "https://github.com/forgetfulskybro/Fluxer-Functious",
-      community: "https://fluxer.gg/YnINU09E",
+      community: "https://fluxer.gg/functious",
       website: "https://functious.vercel.app",
     },
     {

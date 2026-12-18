@@ -63,7 +63,7 @@ function ArtworkImage({
 
   return (
     <>
-      {preview && (
+      {preview && fill && (
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={preview}
@@ -367,6 +367,13 @@ export default function ImageViewer({
 
   const showNav =
     viewMode === "single" && images.length > 1 && (isVideo || zoom === 1);
+  const headerMaxWidth = isMobile
+    ? viewMode === "single"
+      ? "calc(100% - 168px)"
+      : viewMode === "gif"
+        ? "calc(100% - 116px)"
+        : "calc(100% - 72px)"
+    : "calc(100% - 180px)";
 
   return (
     <AnimatePresence>
@@ -386,7 +393,7 @@ export default function ImageViewer({
               left: isMobile ? 12 : 20,
               color: "white",
               zIndex: 10,
-              maxWidth: isMobile ? "calc(100% - 72px)" : "calc(100% - 180px)",
+              maxWidth: headerMaxWidth,
               display: "flex",
               flexDirection: "column",
               gap: 6,
@@ -400,6 +407,14 @@ export default function ImageViewer({
                 wordWrap: "break-word",
                 overflowWrap: "break-word",
                 lineHeight: 1.25,
+                ...(isMobile
+                  ? {
+                      display: "-webkit-box",
+                      WebkitLineClamp: 2,
+                      WebkitBoxOrient: "vertical" as const,
+                      overflow: "hidden",
+                    }
+                  : {}),
               }}
             >
               {title}

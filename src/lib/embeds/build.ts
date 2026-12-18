@@ -16,11 +16,13 @@ export type DiscordEmbedButton = {
 
 export type DiscordEmbedGalleryData = {
   items: DiscordEmbedImage[];
+  thumbnail?: boolean;
 };
 
 export type DiscordEmbedData = {
   accentColor?: string | number;
   url?: string;
+  fallbackImageUrl?: string;
   title?: string;
   subtitle?: string;
   image?: DiscordEmbedImage;
@@ -64,6 +66,7 @@ export function DiscordEmbedImage(props: {
 
 export function DiscordEmbedGallery(props: {
   items: DiscordEmbedImage[];
+  thumbnail?: boolean;
 }): null {
   return voidProps(props);
 }
@@ -80,6 +83,7 @@ export function DiscordEmbedButtons(props: {
 
 type CollectedGallery = {
   items: DiscordEmbedImage[];
+  thumbnail: boolean;
 };
 
 type Collected = {
@@ -127,6 +131,7 @@ function collect(node: ReactNode, out: Collected): void {
         : [];
       out.galleries.push({
         items: normalizeItems(raw),
+        thumbnail: props.thumbnail === true,
       });
       break;
     }
@@ -166,6 +171,7 @@ function fromData(data: DiscordEmbedData): Collected {
     contents: data.contents ?? [],
     galleries: (data.galleries ?? []).map((gallery) => ({
       items: normalizeItems(gallery.items ?? []),
+      thumbnail: gallery.thumbnail === true,
     })),
     buttons: data.buttons ?? [],
   };
@@ -181,7 +187,11 @@ function normalizeAccentColor(color?: string | number): number | undefined {
 }
 
 function escapeMarkdown(text: string): string {
-  return text.replace(/([\\*_~`|#>\[\]])/g, (match) => `\\${match}`);
+  return text.replace(/([\\*_~`|#>[\]])/g, (match) => `\\${match}`);
+}
+
+function escapeUrl(url: string): string {
+  return url.replace(/[()]/g, (char) => (char === "(" ? "%28" : "%29"));
 }
 
 function sanitizeMediaUrl(url: string): string {
@@ -191,12 +201,14 @@ function sanitizeMediaUrl(url: string): string {
 type DiscordSection = {
   type: 9;
   components: { type: 10; content: string }[];
+  accessory?: { type: 11; media: { url: string } };
 };
 
 function buildPayload(
   collected: Collected,
   accentColor: number | undefined,
   url?: string,
+  fallbackImageUrl?: string,
 ) {
   const components: object[] = [];
 
@@ -204,50 +216,53 @@ function buildPayload(
   if (collected.title) {
     sectionTexts.push({
       type: 10,
-      content: `# ${escapeMarkdown(collected.title)}`,
+      content: url
+        ? `# **[${escapeMarkdown(collected.title)}](${escapeUrl(url)})**`
+        : `# ${escapeMarkdown(collected.title)}`,
     });
   }
   if (collected.subtitle) {
     sectionTexts.push({ type: 10, content: escapeMarkdown(collected.subtitle) });
   }
-  if (url) {
-    sectionTexts.push({ type: 10, content: `-# ${url}` });
-  }
-
-  let galleryItemsLeft = 10;
-  if (collected.image) {
-    galleryItemsLeft -= 1;
-    components.push({
-      type: 12,
-      items: [
-        {
-          media: { url: sanitizeMediaUrl(collected.image.src) },
-          ...(collected.image.description
-            ? { description: escapeMarkdown(collected.image.description) }
-            : {}),
-        },
-      ],
-    });
-  }
 
   const section: DiscordSection = { type: 9, components: sectionTexts };
+  if (collected.image) {
+    section.accessory = {
+      type: 11,
+      media: { url: sanitizeMediaUrl(collected.image.src) },
+    };
+  } else if (fallbackImageUrl) {
+    section.accessory = {
+      type: 11,
+      media: { url: sanitizeMediaUrl(fallbackImageUrl) },
+    };
+  }
 
-  if (sectionTexts.length > 0) {
+  if (sectionTexts.length > 0 || section.accessory) {
     components.push(section);
   }
 
   for (const gallery of collected.galleries) {
-    const items = gallery.items
-      .slice(0, galleryItemsLeft)
-      .map((item) => ({
-        media: { url: sanitizeMediaUrl(item.src) },
-        ...(item.description
-          ? { description: escapeMarkdown(item.description) }
-          : {}),
-      }));
-    if (items.length > 0) {
-      galleryItemsLeft -= items.length;
-      components.push({ type: 12, items });
+    if (gallery.thumbnail) {
+      for (const item of gallery.items.slice(0, 10)) {
+        components.push({
+          type: 9,
+          components: [
+            { type: 10, content: escapeMarkdown(item.description ?? "") },
+          ],
+          accessory: {
+            type: 11,
+            media: { url: sanitizeMediaUrl(item.src) },
+          },
+        });
+      }
+    } else {
+      components.push({
+        type: 12,
+        items: gallery.items.slice(0, 10).map((item) => ({
+          media: { url: sanitizeMediaUrl(item.src) },
+        })),
+      });
     }
   }
 
@@ -282,10 +297,12 @@ function buildPayload(
 export function serializeDiscordEmbed({
   accentColor: rawAccentColor,
   url,
+  fallbackImageUrl,
   children,
 }: {
   accentColor?: string | number;
   url?: string;
+  fallbackImageUrl?: string;
   children?: ReactNode;
 }) {
   const collected: Collected = {
@@ -294,7 +311,12 @@ export function serializeDiscordEmbed({
     buttons: [],
   };
   collect(children, collected);
-  return buildPayload(collected, normalizeAccentColor(rawAccentColor), url);
+  return buildPayload(
+    collected,
+    normalizeAccentColor(rawAccentColor),
+    url,
+    fallbackImageUrl,
+  );
 }
 
 export function serializeDiscordEmbedData(data: DiscordEmbedData) {
@@ -302,5 +324,6 @@ export function serializeDiscordEmbedData(data: DiscordEmbedData) {
     fromData(data),
     normalizeAccentColor(data.accentColor),
     data.url,
+    data.fallbackImageUrl,
   );
 }

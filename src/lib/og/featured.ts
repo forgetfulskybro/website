@@ -16,6 +16,7 @@ const PROJECT_TAG_COLORS: Record<string, string> = {
   Website: "#3B3E40",
   Application: "#533374",
   "Fluxer Bot": "#4742D9",
+  "Strafe Bot": "#BFD159",
 };
 
 export function featuredArtworkItems(): CollageItem[] {

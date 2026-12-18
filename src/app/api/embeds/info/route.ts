@@ -21,6 +21,7 @@ export async function GET() {
   const payload = serializeDiscordEmbedData({
     accentColor: DEFAULT_ACCENT_COLOR,
     url: `${SITE_URL}/info`,
+    fallbackImageUrl: `${SITE_URL}/api/og`,
     title,
     subtitle: songLine,
     image: song?.cover

@@ -141,7 +141,11 @@ const ProjectCards: React.FC = () => {
           {renderButtons(project.github, "GitHub")}
           {renderButtons(
             project.community,
-            project.community?.includes("fluxer.gg") ? "Fluxer" : "Discord"
+            project.community?.includes("fluxer.gg")
+              ? "Fluxer"
+              : project.community?.includes("strafe.chat")
+                ? "Strafe"
+                : "Discord"
           )}
           {renderButtons(project.website, "Website")}
         </div>

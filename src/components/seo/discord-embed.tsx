@@ -1,6 +1,5 @@
 import fs from "node:fs";
 import path from "node:path";
-import { createHash } from "node:crypto";
 import type { ReactNode } from "react";
 import {
   DiscordEmbedTitle,
@@ -38,7 +37,9 @@ function writeEmbedFile(embedPath: string, payload: unknown): void {
     const filePath = path.join(dir, ...segments) + ".json";
     fs.mkdirSync(path.dirname(filePath), { recursive: true });
     fs.writeFileSync(filePath, JSON.stringify(payload));
-  } catch {}
+  } catch {
+    // Best effort: Discord falls back to the Open Graph tags if this fails.
+  }
 }
 
 export function DiscordEmbedLink({ href }: { href: string }) {
@@ -55,6 +56,7 @@ type DiscordEmbedRootProps = {
   path: string;
   url?: string;
   accentColor?: string | number;
+  fallbackImageUrl?: string;
   children?: ReactNode;
 };
 
@@ -62,26 +64,21 @@ function DiscordEmbedRoot({
   path: embedPath,
   url,
   accentColor = DEFAULT_ACCENT_COLOR,
+  fallbackImageUrl = `${SITE_URL}/api/og`,
   children,
 }: DiscordEmbedRootProps) {
   const payload = serializeDiscordEmbed({
     accentColor,
     url: url ?? `${SITE_URL}/${embedPath}`,
+    fallbackImageUrl,
     children,
   });
   writeEmbedFile(embedPath, payload);
 
-  const version = createHash("sha1")
-    .update(JSON.stringify(payload))
-    .digest("hex")
-    .slice(0, 8);
-
   return (
     <>
       {children}
-      <DiscordEmbedLink
-        href={`${SITE_URL}/embeds/${embedPath}.json?v=${version}`}
-      />
+      <DiscordEmbedLink href={`${SITE_URL}/embeds/${embedPath}.json`} />
     </>
   );
 }

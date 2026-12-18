@@ -1,11 +1,12 @@
 "use client";
 import { Tooltip, Zoom } from "@mui/material";
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 export default function ToolTip({
   children,
   content,
   placement,
+  tapToOpen = false,
 }: {
   children: React.ReactElement<any, any>;
   content: string;
@@ -23,7 +24,35 @@ export default function ToolTip({
     | "top-start"
     | "top"
     | undefined;
+  tapToOpen?: boolean;
 }) {
+  const [open, setOpen] = useState(false);
+  const wrapperRef = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    if (!tapToOpen || !open) return;
+    const handlePointerDown = (event: PointerEvent) => {
+      if (
+        wrapperRef.current &&
+        !wrapperRef.current.contains(event.target as Node)
+      ) {
+        setOpen(false);
+      }
+    };
+    document.addEventListener("pointerdown", handlePointerDown);
+    return () => document.removeEventListener("pointerdown", handlePointerDown);
+  }, [tapToOpen, open]);
+
+  const handleClick = () => {
+    if (!tapToOpen) return;
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(hover: none), (pointer: coarse)").matches
+    ) {
+      setOpen((value) => !value);
+    }
+  };
+
   return (
     <>
       <Tooltip
@@ -43,8 +72,26 @@ export default function ToolTip({
         title={content}
         placement={placement}
         disableInteractive
+        disableTouchListener={tapToOpen}
+        open={tapToOpen ? open : undefined}
+        onOpen={() => {
+          if (tapToOpen) setOpen(true);
+        }}
+        onClose={() => {
+          if (tapToOpen) setOpen(false);
+        }}
       >
-        {children}
+        {tapToOpen ? (
+          <span
+            ref={wrapperRef}
+            style={{ display: "inline" }}
+            onClick={handleClick}
+          >
+            {children}
+          </span>
+        ) : (
+          children
+        )}
       </Tooltip>
     </>
   );
