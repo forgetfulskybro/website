@@ -2,10 +2,8 @@ export interface GameType {
   target: string;
   igdbId: number;
   title: string;
-  review?: boolean;
   image: string | null;
   myRating: number | null;
-  tags: any[];
   website: string;
   progress?: string;
   reviewText?: string;
@@ -13,13 +11,21 @@ export interface GameType {
 
 const Games: GameType[] = [
   {
+    target: "warframe",
+    igdbId: 2903,
+    title: "Warframe",
+    image: "/warframe.png",
+    myRating: 7.5,
+    website: "https://www.warframe.com/",
+    progress: "Around 70% (story wise)",
+    reviewText: "The story is very interesting. Sometimes it can be hard to follow since the story isn't in a straight line so you have to put two and two together, but it's definitely an interesting one that I believe anyone could enjoy. The gameplay loop isn't too bad either as there's so many missions types, so many factions, so many frames, weapons, etc. that you can gather that it keeps you engaged. Another thing I will congratulate them for is making the game entirely free. You never have to spend a single dollar to play the game. Now you do have to wait for certain items/warframes to come available as not everything is directly available, but when it does you can get it completely for free. Now if you don't want to grind or want an item right now, you can either pay yourself or you can grind to get good gear and sell it on the market to get enough to buy whatever you want. I just like that it's all possible to get if you put in the effort. Another bonus is they keep updating the game and giving us free updates over time; as of writing this review the Tau update just dropped and man the story telling, the environment, and the world building is really good. I believe Tau is my favorite place so far.",
+  },
+  {
     target: "hfw",
     igdbId: 112874,
     title: "Horizon: Forbidden West",
-    review: false,
     image: "/hfw.png",
     myRating: null,
-    tags: ["Open World", "Singleplayer", "Action"],
     website: "https://www.playstation.com/en-us/games/horizon-forbidden-west/pc/",
     progress: "Around 23%",
   },
@@ -27,10 +33,8 @@ const Games: GameType[] = [
     target: "tow2",
     igdbId: 152246,
     title: "The Outer Worlds 2",
-    review: true,
     image: "/tow2.png",
     myRating: 4.5,
-    tags: ["RPG", "Action RPG", "Exploration", "Politics"],
     website: "https://outerworlds2.obsidian.net/",
     progress: "Around 75%",
     reviewText:
@@ -40,10 +44,8 @@ const Games: GameType[] = [
     target: "dltb",
     igdbId: 314252,
     title: "Dying Light: The Beast",
-    review: true,
     image: "/DLTB.png",
     myRating: 8.3,
-    tags: ["Open World", "Zombies", "Parkour", "Horror"],
     website: "https://dyinglightgame.com",
     progress: "Completed",
     reviewText:
@@ -53,10 +55,8 @@ const Games: GameType[] = [
     target: "dl1",
     igdbId: 3042,
     title: "Dying Light",
-    review: true,
     image: "/DL1.png",
     myRating: 8,
-    tags: ["Open World", "Zombies", "Parkour", "Horror"],
     website: "https://dyinglightgame.com",
     progress: "Around 10% (2nd Playthrough)",
     reviewText:
@@ -68,7 +68,6 @@ const Games: GameType[] = [
     title: "Tainted Grail",
     image: "/tg.png",
     myRating: null,
-    tags: ["RPG", "Adventure", "Open-World", "Datk Fantasy"],
     website: "https://www.taintedgrail.com/",
     progress: "Around 15%",
   },
@@ -78,7 +77,6 @@ const Games: GameType[] = [
     title: "Dead Island 2",
     image: "/di2.png",
     myRating: null,
-    tags: ["Zombies", "First Person", "Gore", "Adventure"],
     website: "https://deadisland.com/",
     progress: "Around 45%",
   },
@@ -88,7 +86,6 @@ const Games: GameType[] = [
     title: "Kingdom Come: Deliverance II",
     image: "/kcdII.png",
     myRating: null,
-    tags: ["RPG", "Medieval", "Open-World", "Singleplayer"],
     website: "https://kingdomcomerpg.com/",
     progress: "Around 15%",
   },
@@ -98,7 +95,6 @@ const Games: GameType[] = [
     title: "Hogwarts Legacy",
     image: "/hoglg.jpg",
     myRating: null,
-    tags: ["Magic", "Open-World", "Fantasy", "Singleplayer"],
     website: "https://www.hogwartslegacy.com/",
     progress: "14%",
   },
@@ -108,7 +104,6 @@ const Games: GameType[] = [
     title: "Indiana Jones",
     image: "/ij.png",
     myRating: 6.5,
-    tags: ["Action-Adventure", "First Person", "Puzzle", "Story Rich"],
     website: "https://indianajones.bethesda.net/",
     progress: "Completed",
   },
@@ -118,7 +113,6 @@ const Games: GameType[] = [
     title: "S.T.A.L.K.E.R. 2",
     image: "/stalker.jpg",
     myRating: 6.6,
-    tags: ["Open World", "FPS", "Post-apocolyptic", "Survival"],
     website: "https://www.stalker2.com",
     progress: "Around 25%",
   },
@@ -126,10 +120,8 @@ const Games: GameType[] = [
     target: "tlou",
     igdbId: 1009,
     title: "The Last of Us",
-    review: true,
     image: "/tlou.png",
     myRating: 6,
-    tags: ["Post-apocalyptic", "Story Rich", "Shooter", "Horror"],
     website: "https://www.playstation.com/en-us/the-last-of-us/",
     progress: "Completed",
     reviewText:
@@ -141,7 +133,6 @@ const Games: GameType[] = [
     title: "Dying Light 2",
     image: "/DL2.png",
     myRating: null,
-    tags: ["Open World", "Zombies", "Parkour", "Horror"],
     website: "https://dyinglightgame.com",
     progress: "Around 25% (untracked)",
   },
@@ -149,10 +140,8 @@ const Games: GameType[] = [
     target: "got",
     igdbId: 75235,
     title: "Ghost of Tsushima",
-    review: true,
     image: "/ghost.jpg",
     myRating: 8.7,
-    tags: ["Story Rich", "Open World", "Adventure", "Action"],
     website: "https://www.suckerpunch.com/category/games/ghostoftsushima/",
     progress: "Around 78% (untracked)",
     reviewText:
@@ -162,23 +151,19 @@ const Games: GameType[] = [
     target: "cy",
     igdbId: 1877,
     title: "Cyberpunk 2077",
-    review: true,
     image: "/cyberpunk.ico",
     myRating: 9,
-    tags: ["Cyberpunk", "Open World", "Sci-fi", "FPS", "RPG"],
     website: "https://www.cyberpunk.net/us/en/",
     progress: "Around 68% (3rd Playthrough)",
     reviewText:
-      "A game which had a lot of issues when it first came out, but has since been patched and improved greatly. After completing the all of the endings for the DLC, this game is like a masterpiece. It's a game that has so much replayability with a growing modding community who keeps adding onto it. HIGHLY recommend the game to anyone, not just people who like RPGs.",
+      "A game which had a lot of issues when it first came out, but has since been patched and improved greatly. After completing all of the endings for the DLC, this game is like a masterpiece. It's a game that has so much replayability with a growing modding community who keeps adding onto it. HIGHLY recommend the game to anyone, not just people who like RPGs.",
   },
   {
     target: "m",
     igdbId: 37016,
     title: "Metro Exodus",
-    review: true,
     image: "/metro.png",
     myRating: 9,
-    tags: ["Post-apocalyptic", "Singleplayer", "Open World", "FPS"],
     website: "https://www.metrothegame.com/en-us/",
     progress: "Completed Four Times",
     reviewText:
@@ -188,10 +173,8 @@ const Games: GameType[] = [
     target: "mll",
     igdbId: 539,
     title: "Metro: Last Light",
-    review: true,
     image: "/metroLastLight.png",
     myRating: 8.6,
-    tags: ["Post-apocalyptic", "Atmospheric", "Action"],
     website: "https://www.metrothegame.com/en-us/",
     progress: "Completed Four Times",
     reviewText:
@@ -201,10 +184,8 @@ const Games: GameType[] = [
     target: "m2033",
     igdbId: 495,
     title: "Metro 2033",
-    review: true,
     image: "/metro2033.png",
     myRating: 8.6,
-    tags: ["Post-apocalyptic", "Story Rich", "FPS"],
     website: "https://www.metrothegame.com/en-us/",
     progress: "Completed Four Times",
     reviewText:
@@ -228,7 +209,6 @@ export function allGames(): GameType[] {
 //   image: "/",
 //   progress: "",
 //   myRating: 0,
-//   tags: ["", "", "", ""],
 //   website: "",
 //   reviewText: "",
 // }

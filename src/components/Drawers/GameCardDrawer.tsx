@@ -1,7 +1,10 @@
+"use client";
+
 import { DrawerHeader, StyledDrawer } from "./DrawerStyles";
 import { renderButtons } from "../layout/Projects";
 import { Typography } from "@mui/material";
 import { GameType } from "../GamesArray";
+import { useGameDetails } from "@/hooks/useGameDetails";
 import Box from "@mui/material/Box";
 import Image from "next/image";
 import * as React from "react";
@@ -27,6 +30,10 @@ export default function TemporaryDrawer({
   onClose: () => void;
   selectedGame: GameType | null;
 }) {
+  const gameId = selectedGame?.igdbId ?? null;
+  const { details } = useGameDetails(gameId, open && Boolean(selectedGame));
+  const genres = details && details.id === gameId ? details.genres : [];
+
   return (
     <div>
       <StyledDrawer anchor={"bottom"} open={open} onClose={onClose}>
@@ -70,13 +77,13 @@ export default function TemporaryDrawer({
             </Box>
             <DrawerWebsiteLink website={selectedGame?.website} />
           </Box>
-          {selectedGame && selectedGame.tags.length > 0 && (
+          {genres.length > 0 && (
             <Box className="tooltip-section">
               <Typography className="tooltip-title">Genres</Typography>
               <Box className="gameGenreTags">
-                {selectedGame.tags.map((tag) => (
-                  <span key={tag} className="gameTag">
-                    {tag}
+                {genres.map((genre) => (
+                  <span key={genre} className="gameTag">
+                    {genre}
                   </span>
                 ))}
               </Box>

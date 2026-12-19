@@ -480,13 +480,17 @@ a {
 .ratingRow {
   display: flex;
   align-items: center;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
   gap: 4px;
   line-height: 1;
+  white-space: nowrap;
 }
 
 .ratingRow img {
   display: block;
   flex-shrink: 0;
+  align-self: center;
 }
 
 .ratingUnrated {
