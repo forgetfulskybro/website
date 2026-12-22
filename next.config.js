@@ -14,6 +14,10 @@ const nextConfig = {
         source: "/.well-known/strafe-verify",
         headers: [{ key: "Content-Type", value: "text/plain; charset=utf-8" }],
       },
+      {
+        source: "/.well-known/fluxerlist",
+        headers: [{ key: "Content-Type", value: "text/plain; charset=utf-8" }],
+      },
     ];
   },
   outputFileTracingExcludes: {
