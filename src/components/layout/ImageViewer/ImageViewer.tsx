@@ -26,6 +26,7 @@ type ArtworkImageProps = {
   fit?: "cover" | "contain";
   fill?: boolean;
   priority?: boolean;
+  thumbnailOnly?: boolean;
   className?: string;
   style?: React.CSSProperties;
   onClick?: React.MouseEventHandler<HTMLImageElement>;
@@ -41,6 +42,7 @@ function ArtworkImage({
   fit = "cover",
   fill = true,
   priority = false,
+  thumbnailOnly = false,
   className,
   style,
   onClick,
@@ -50,6 +52,8 @@ function ArtworkImage({
   onWheel,
 }: ArtworkImageProps) {
   const preview = previewPath(src);
+  const usePreview = thumbnailOnly && !!preview;
+  const topSrc = usePreview ? preview : src;
   const fillStyle: React.CSSProperties = fill
     ? {
         position: "absolute",
@@ -63,7 +67,7 @@ function ArtworkImage({
 
   return (
     <>
-      {preview && fill && (
+      {preview && fill && !usePreview && (
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={preview}
@@ -83,7 +87,7 @@ function ArtworkImage({
       )}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={src}
+        src={topSrc}
         alt={alt}
         loading={priority ? "eager" : "lazy"}
         decoding="async"
@@ -744,6 +748,7 @@ export default function ImageViewer({
                               src={src}
                               alt={`${title} ${index + 1}`}
                               fit="cover"
+                              thumbnailOnly
                             />
                           )}
                         </button>
@@ -793,6 +798,7 @@ export default function ImageViewer({
                               src={stillImages[stillImages.length - 1]}
                               alt=""
                               fit="cover"
+                              thumbnailOnly
                             />
                           </div>
                         )}

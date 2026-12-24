@@ -37,7 +37,7 @@ function ArtworkMedia({
       el.muted = true;
       (el as HTMLVideoElement & { playsInline?: boolean }).playsInline = true;
     }
-    const ready = el instanceof HTMLImageElement ? el.complete : el.readyState >= 1;
+    const ready = el instanceof HTMLImageElement ? el.complete && el.naturalWidth > 0 : el.readyState >= 1;
     if (ready) setLoaded(true);
   }, []);
 
