@@ -20,6 +20,7 @@ import { useGameDetails } from "@/hooks/useGameDetails";
 import type { IgdbGame } from "@/lib/igdb";
 import { ThemeColors } from "../Lyrics/theme";
 import { GameType } from "../GamesArray";
+import SpoilerText from "../SpoilerText";
 
 interface GameViewerProps {
   open: boolean;
@@ -777,7 +778,7 @@ export const GameViewer: React.FC<GameViewerProps> = ({
                     Review
                   </Typography>
                   <Typography sx={{ ...bodyTextSx, whiteSpace: "pre-line" }}>
-                    {game.reviewText}
+                    <SpoilerText text={game.reviewText} />
                   </Typography>
                 </Box>
               )}

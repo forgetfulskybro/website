@@ -4175,3 +4175,31 @@ input[type="range"][aria-label="GIF speed"]::-moz-range-track {
     display: none;
   }
 }
+
+.spoiler {
+  cursor: pointer;
+  border-radius: 4px;
+  padding: 0 3px;
+  background: rgba(255, 255, 255, 0.12);
+  transition: background 0.2s ease, color 0.2s ease, text-shadow 0.2s ease;
+}
+
+.spoiler:not(.revealed) {
+  color: transparent;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.75);
+  user-select: none;
+}
+
+.spoiler:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.spoiler.revealed {
+  background: rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+}
+
+.spoiler:focus-visible {
+  outline: 1px solid rgba(255, 255, 255, 0.5);
+  outline-offset: 2px;
+}

@@ -1,13 +1,12 @@
 "use client";
-
 import { DrawerHeader, StyledDrawer } from "./DrawerStyles";
 import { renderButtons } from "../layout/Projects";
 import { Typography } from "@mui/material";
 import { GameType } from "../GamesArray";
+import SpoilerText from "../SpoilerText";
 import { useGameDetails } from "@/hooks/useGameDetails";
 import Box from "@mui/material/Box";
 import Image from "next/image";
-import * as React from "react";
 
 function DrawerWebsiteLink({
   website,
@@ -92,9 +91,11 @@ export default function TemporaryDrawer({
           <Box className="tooltip-section">
             <Typography className="tooltip-title">Review</Typography>
             <Typography className="tooltip-text">
-              {selectedGame?.reviewText
-                ? selectedGame.reviewText
-                : "There is no review for this game."}
+              {selectedGame?.reviewText ? (
+                <SpoilerText text={selectedGame.reviewText} />
+              ) : (
+                "There is no review for this game."
+              )}
             </Typography>
           </Box>
         </Box>

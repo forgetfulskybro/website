@@ -11,6 +11,16 @@ export interface GameType {
 
 const Games: GameType[] = [
   {
+    target: "atomfall",
+    igdbId: 305159,
+    title: "Atomfall",
+    image: "/atomfall.jpg",
+    myRating: 7.7,
+    website: "https://rebellion.com/games/atomfall/",
+    reviewText:
+      "This is such an interesting game. From the very beginning when you awake from the Bunker and exit it to gain instant freedom to do whatever you want. The game does not hold your hand on ANYTHING, zero yellow paint (or any color of that matter), and no fast travelling. I was fully expecting maybe it would be a little like Fallout but it truly walks on its own two feet to bring you a unique and intriguing story within 20 or so hours if you're not a completionist. The game was a breath of fresh air as it had me intrigued the entire time. SPOILER: ||I wish we could figure out WHO or WHAT the \"Operator\" was as you could hear what sounded like the voices you hear from the Infection parts of the world. He does say he could be something you thought of in your head but there is notes saying otherwise that others could hear the phone ringing but no voice came through. Also I wish we could learn more about your character and who he was or give us quests to figure out who we were before being sent to the Quarantine Zone but I digress||. I'd recommend getting this game as it has a solid story, gunplay is a joy, the gun animations are very well done, and the notes splattered across the whole Zone are fun to read so you put different points together to figure out what happened to the place.",
+  },
+  {
     target: "warframe",
     igdbId: 2903,
     title: "Warframe",
